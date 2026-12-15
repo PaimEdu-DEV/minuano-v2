@@ -17,6 +17,7 @@ export const TRANSPORT_PROFILES = {
   BOXPRINT: { speed: 1.5, spawn: 1.6, pitch: 0.84, gap: 0.15 }
 } as const
 type Target = { canAccept(b: any): boolean; accept(b: any): void }
+type Loader = { id: string; L: any; feeders: { id: string; s: number; side: number }[]; active: string | null; phase: 'idle' | 'move' | 'fill' | 'push' | 'retract' | 'discharge'; row: any[]; count: number; along: number; pitch: number; bar: THREE.Mesh; barS: number; rest: number; wait: number; pushed: number }
 const _q = new THREE.Quaternion(), _e = new THREE.Euler()
 /** Rumo da caixa no mundo (giro em torno de Y), qualquer que seja a esteira-mãe. */
 const worldYaw = (o: THREE.Object3D) => { o.updateWorldMatrix(true, false); o.getWorldQuaternion(_q); return _e.setFromQuaternion(_q, 'YXZ').y }
@@ -215,6 +216,99 @@ export class LayoutTransport {
       // a saída do túnel não é origem de caixas (a não ser que o usuário marque)
       for (const id of exits) if (project.equipment[id].params.spawn !== 1) this.timers.delete(id)
     }
+    this.setupLoaders()
+  }
+
+  /** Mesa de carga do túnel: esteira larga (2 pistas) que recebe várias linhas de lado. As linhas acumulam; a mais
+   * cheia solta 2 caixas por vez (uma em cada pista), uma barra de metal empurra a dupla um passo à frente, e quando a
+   * mesa enche (até ~24 caixas) a esteira anda e o lote inteiro entra no túnel. Depois vem a próxima linha mais cheia. */
+  private loaders: Loader[] = []
+  private setupLoaders() {
+    for (const [id, L] of this.lines) {
+      if (!L.lanes || L.merge) continue
+      const node = this.graph.nodes.get(id)!
+      const feeders = node.incoming.map(f => {
+        const fn = this.graph.nodes.get(f)!, s = this.nearestS(node, fn.exit.position)
+        const p = L.path.getPose(s), lat = (fn.exit.position[0] - p.x) * -Math.sin(p.theta) + (fn.exit.position[2] - p.z) * Math.cos(p.theta)
+        return { id: f, s, side: Math.sign(lat) || 1 }
+      }).filter(f => f.s >= 0.05 && this.lines.get(f.id) && !this.lines.get(f.id).merge)
+      if (feeders.length < 2) continue
+      const w = this.project.equipment[id].params.width
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.1, w - 0.08).translate(0, 0.07, 0), new THREE.MeshStandardMaterial({ color: 0x9aa3a8, metalness: 0.85, roughness: 0.35 }))
+      bar.name = 'barra-empurradora'; L.boxGroup.add(bar)
+      const ld: Loader = { id, L, feeders, active: null, phase: 'idle', row: [], count: 0, along: 0.4, pitch: 0.45, bar, barS: feeders[0].s - 0.3, rest: feeders[0].s - 0.3, wait: 0, pushed: 0 }
+      L.loader = ld; L.loaderHold = true
+      this.loaders.push(ld); this.poseBar(ld)
+    }
+  }
+  /** Caixas acumuladas na alimentadora e nas esteiras antes dela (linha única para trás). */
+  private queued(id: string) {
+    let n = 0, cur: string | undefined = id
+    for (let k = 0; cur && k < 8; k++) { n += this.lines.get(cur)?.boxes?.length ?? 0; const inc: string[] = this.graph.nodes.get(cur)?.incoming ?? []; cur = inc.length === 1 ? inc[0] : undefined }
+    return n
+  }
+  private poseBar(ld: Loader) {
+    const at = { x: 0, y: 0, z: 0, theta: 0 } as any
+    ld.L.poseAt({ lateral: 0, size: [0.4, 0.6, 0.15], yaw: 0 }, Math.max(0, ld.barS), at)
+    ld.bar.position.set(at.x, at.y, at.z); ld.bar.rotation.set(0, -ld.L.path.getPose(Math.max(0, ld.barS)).theta, 0)
+  }
+  private loaderCanTake(ld: Loader, feeder: string) {
+    if (ld.phase !== 'fill' || ld.active !== feeder || ld.row.length >= 2) return false
+    return !ld.row.length || !ld.row[0]._slide   // a segunda só entra depois que a primeira chegou na pista dela
+  }
+  private loaderLane(ld: Loader, feeder: string) {
+    const f = ld.feeders.find(x => x.id === feeder)!, lanes: number[] = ld.L.lanes
+    const far = lanes.find(l => Math.sign(l) === -f.side) ?? lanes[0], near = lanes.find(l => l !== far) ?? lanes[1]
+    return ld.row.length ? near : far   // a primeira vai para a pista de lá, a segunda fica na de cá
+  }
+  private stepLoaders(dt: number) {
+    for (const ld of this.loaders) {
+      const L = ld.L
+      if (ld.phase === 'idle') {
+        // escolhe a linha mais cheia e leva a barra para trás do ponto onde ela entra
+        const best = ld.feeders.map(f => ({ f, n: this.queued(f.id) })).sort((a, b) => b.n - a.n)[0]
+        if (!best || best.n === 0) continue
+        ld.active = best.f.id; ld.rest = best.f.s - ld.along / 2 - 0.06; ld.phase = 'move'
+      }
+      if (ld.phase === 'move' || ld.phase === 'retract') {
+        const d = ld.rest - ld.barS, step = (ld.phase === 'move' ? 2 : 1.6) * dt
+        ld.barS += Math.sign(d) * Math.min(Math.abs(d), step); this.poseBar(ld)
+        if (Math.abs(ld.rest - ld.barS) < 1e-4) { ld.phase = 'fill'; ld.wait = 0 }
+        continue
+      }
+      if (ld.phase === 'fill') {
+        if (ld.row.length) ld.along = L.extent(ld.row[0], ld.row[0].s), ld.pitch = ld.along + 0.05
+        const ready = ld.row.length === 2 && ld.row.every(b => !b._slide)
+        // espera: com a dupla incompleta conta o tempo sem a segunda; com a mesa parada sem caixa, o tempo sem linha
+        ld.wait = ready ? 0 : ld.wait + dt
+        if (!ld.row.length && this.queued(ld.active!)) ld.wait = 0
+        // dupla pronta (ou uma sozinha que espera demais): empurra um passo
+        if (ready || (ld.row.length === 1 && !ld.row[0]._slide && ld.wait > 4 && !this.queued(ld.active!))) { ld.phase = 'push'; ld.pushed = 0; continue }
+        // a linha acabou e já há lote na mesa: manda o que tem
+        if (!ld.row.length && ld.count && ld.wait > 5) { ld.phase = 'discharge'; L.loaderHold = false }
+        // linha da vez vazia e mesa vazia: escolhe outra
+        else if (!ld.row.length && !ld.count && ld.wait > 3) { ld.phase = 'idle'; ld.active = null; ld.wait = 0 }
+        continue
+      }
+      if (ld.phase === 'push') {
+        const d = Math.min(ld.pitch - ld.pushed, (ld.pitch / 0.35) * dt)
+        ld.pushed += d; ld.barS += d; this.poseBar(ld)
+        for (const b of L.boxes) { b.s += d; L.poseBox(b) }
+        if (ld.pushed >= ld.pitch - 1e-6) {
+          ld.count += ld.row.length; ld.row = []
+          const front = Math.max(...L.boxes.map((b: any) => b.s))
+          const room = front + ld.pitch + ld.along / 2 <= L.path.length - 0.02
+          if (!room || ld.count >= 24) { ld.phase = 'discharge'; L.loaderHold = false }
+          else ld.phase = 'retract'
+        }
+        continue
+      }
+      if (ld.phase === 'discharge') {
+        // a barra volta para trás e a esteira leva o lote inteiro para dentro do túnel
+        const d = ld.rest - ld.barS; ld.barS += Math.sign(d) * Math.min(Math.abs(d), 0.9 * dt); this.poseBar(ld)
+        if (!L.boxes.length) { L.loaderHold = true; ld.count = 0; ld.phase = 'idle'; ld.active = null }
+      }
+    }
   }
 
   /** Solta as caixas que já congelaram, em rodízio pelas saídas (se a saída da vez está cheia, tenta a próxima). */
@@ -371,12 +465,13 @@ export class LayoutTransport {
       canAccept: b => {
         if (!lock()) return false
         if (entryS < 0.05) return target.canAccept(b)
+        if (target.loader) return this.loaderCanTake(target.loader, node.id)
         return this.laneFor(target, b, entryS) !== null
       },
       accept: b => {
         const from = b.mesh.position.clone(), fromYaw = worldYaw(b.mesh), source = this.lines.get(node.id)
         target.accept(b)
-        if (entryS >= 0.05) { const lane = this.laneFor(target, b, entryS) ?? 0; b.s = entryS; target.boxes.sort((a: any, q: any) => q.s - a.s); this.slideIn(b, target, from, source?.speed ?? target.speed, lane); target.poseBox(b) }
+        if (entryS >= 0.05) { const lane = target.loader ? this.loaderLane(target.loader, node.id) : this.laneFor(target, b, entryS) ?? 0; if (target.loader) target.loader.row.push(b); b.s = entryS; target.boxes.sort((a: any, q: any) => q.s - a.s); this.slideIn(b, target, from, source?.speed ?? target.speed, lane); target.poseBox(b) }
         else {
           // ponta com ponta sobrepostas (a de trás passa um pouco por cima do começo da seguinte): a caixa entra onde já
           // está, sem voltar para o começo da esteira
@@ -529,7 +624,7 @@ export class LayoutTransport {
       }
       for (const [id, line] of [...this.lines].reverse()) {
         if (line.merge) { line.merge.next = this.destination(this.graph.nodes.get(id)!); line.merge._tick = this.tick; line.merge.update(1 / 60, true) }
-        else { line._tick = this.tick; line.update(1 / 60, !this.locks.has(id)) }
+        else { line._tick = this.tick; line.update(1 / 60, !this.locks.has(id) && !line.loaderHold) }
       }
       const gates=[...this.gates],start=this.gateCursor
       for(let i=0;i<gates.length;i++){const index=(start+i)%gates.length,[id,gate]=gates[index];if(this.release(id,gate))this.gateCursor=(index+1)%gates.length}
@@ -538,6 +633,7 @@ export class LayoutTransport {
       this.stepSlides(1 / 60)
       this.stepEases(1 / 60)
       this.stepSinking(1 / 60)
+      this.stepLoaders(1 / 60)
       this.stepTunnels()
       this.manual.update(1 / 60)
     }
