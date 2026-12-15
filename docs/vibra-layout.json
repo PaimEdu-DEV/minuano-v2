@@ -1,0 +1,1151 @@
+{
+ "meta": {
+  "source": "PROP_Carrossel_TEKNIKE_VIBRA_sete lagoas_REV00.dwg (região Docas de Expedição)",
+  "units": "metros",
+  "transform": "X = (x_dwg_mm - 79000)/1000 ; Z = (72000 - y_dwg_mm)/1000 ; Y = altura. Norte da planta = -Z",
+  "conveyorHeight": 0.85,
+  "cornerRadius": 0.75,
+  "notes": [
+   "Pontos são cantos vivos: arredondar com raio cornerRadius (curvas de 90° como na planta).",
+   "kind=existing => equipamento EXISTENTE a realocar (azul na planta). kind=box => esteira nova Teknike (vermelho na planta).",
+   "O sentido do fluxo é a ordem dos pontos."
+  ],
+  "version": 2,
+  "levels": {
+   "HIGH": 3.3,
+   "FLOOR": 0.9,
+   "mezzanineFloor": 2.7,
+   "rule": "Toda esteira nova é ELEVADA (HIGH, 3,3 m, sobre mezanino ou pórticos) exceto onde a planta diz H:900mm. O carrossel NUNCA recebe caixas do piso: mesas de camada elevadas (pontes), como na FabricaVirtual.",
+   "levelsField": "cada esteira tem levels: lista [{at:{x,z}, y}] — altura do topo da esteira naquele ponto; entre pontos interpolar com inclinação (girafa) ≤ 30°, preferindo trechos retos; curvas sempre em nível."
+  },
+  "sourceAnnotations": [
+   "ELEVADO (75.2,72.8)(74.5,71.6)(73.1,49.2)(76.7,49.2)(75.6,48.3)(74.2,48.3) [m DWG]",
+   "H:900mm (73.2,61.0)(73.2,55.0)(81.9,72.8)(86.5,81.4)(86.5,78.2)",
+   "Sobe (77.8,73.5) saída M1",
+   "ESTEIRA ELEVADA / SOBE GIRAFA (93.6/95.2, 87.6–89.7)",
+   "VER SAÍDA NO PVTO. MEZANINO (96.2,93.1)"
+  ]
+ },
+ "floorPlan": {
+  "url": "plan/planta_piso.png",
+  "minX": -13.0,
+  "maxX": 21.0,
+  "minZ": -27.0,
+  "maxZ": 27.0,
+  "pxPerMeter": 40,
+  "note": "PNG transparente com as linhas civis/equipamentos existentes; aplicar como decalque no piso, topo da imagem = norte (-Z)",
+  "use": "NÃO desenhar no piso (o usuário não quer pinturas no chão). Manter só como referência de desenvolvimento (tecla P)."
+ },
+ "columns": {
+  "size": 0.6,
+  "height": 7.0,
+  "at": [
+   {
+    "x": -2.75,
+    "z": 3.0
+   },
+   {
+    "x": 3.1,
+    "z": 3.0
+   },
+   {
+    "x": 2.6,
+    "z": -3.0
+   },
+   {
+    "x": -2.75,
+    "z": 12.6
+   },
+   {
+    "x": 0.85,
+    "z": 12.6
+   },
+   {
+    "x": 4.65,
+    "z": 12.6
+   }
+  ]
+ },
+ "machines": [
+  {
+   "id": "M1",
+   "name": "Linha existente 1 (fechamento/etiquetagem)",
+   "kind": "existing",
+   "minX": -1.55,
+   "maxX": -0.45,
+   "minZ": -9.3,
+   "maxZ": -3.0,
+   "flow": "-Y da planta (para o sul, +Z)"
+  },
+  {
+   "id": "M2",
+   "name": "Linha existente 2",
+   "kind": "existing",
+   "minX": 0.6,
+   "maxX": 1.7,
+   "minZ": -7.2,
+   "maxZ": -1.3
+  },
+  {
+   "id": "M3",
+   "name": "Linha existente 3",
+   "kind": "existing",
+   "minX": 3.5,
+   "maxX": 4.6,
+   "minZ": -7.2,
+   "maxZ": -1.3
+  }
+ ],
+ "conveyors": [
+  {
+   "id": "ALIM",
+   "name": "Alimentação de caixas (existente) — junção das 2 esteiras elevadas",
+   "kind": "existing",
+   "width": 0.55,
+   "points": [
+    {
+     "x": 16.15,
+     "z": -12.3
+    },
+    {
+     "x": -1.0,
+     "z": -12.3
+    },
+    {
+     "x": -1.0,
+     "z": 1.6
+    }
+   ],
+   "transfers": [
+    {
+     "at": {
+      "x": 6.12,
+      "z": -12.3
+     },
+     "to": "L1-N",
+     "note": "transferência ⇧ (norte) para a distribuição"
+    },
+    {
+     "at": {
+      "x": 2.29,
+      "z": -12.3
+     },
+     "to": "SPINE",
+     "note": "EX07 — transferência para o coletor"
+    }
+   ],
+   "passesThrough": [
+    "M1"
+   ],
+   "levels": [
+    {
+     "at": {
+      "x": 16.15,
+      "z": -12.3
+     },
+     "y": 3.3
+    },
+    {
+     "at": {
+      "x": 2.0,
+      "z": -12.3
+     },
+     "y": 3.3
+    },
+    {
+     "at": {
+      "x": -1.0,
+      "z": -9.3
+     },
+     "y": 0.9
+    },
+    {
+     "at": {
+      "x": -1.0,
+      "z": -3.0
+     },
+     "y": 0.9
+    },
+    {
+     "at": {
+      "x": -1.0,
+      "z": 1.6
+     },
+     "y": 3.3
+    }
+   ],
+   "note": "desce do HIGH para a M1 (piso, 0,9) após a EX07; saída da M1 \"Sobe\" de volta ao HIGH até y_dwg 70400"
+  },
+  {
+  "id": "L1",
+  "name": "Linha dos carrosseis e paletizacao manual",
+  "kind": "box",
+  "width": 0.55,
+  "points": [
+    {
+      "x": -1.0,
+      "z": 1.6
+    },
+    {
+      "x": -1.0,
+      "z": 4.4
+    },
+    {
+      "x": -2.13,
+      "z": 4.4
+    },
+    {
+      "x": -2.13,
+      "z": 23.8
+    },
+    {
+      "x": -5.71,
+      "z": 23.8
+    },
+    {
+      "x": -5.71,
+      "z": 8.0
+    }
+  ],
+  "wideSection": {
+    "from": {
+      "x": -2.13,
+      "z": 8.4
+    },
+    "to": {
+      "x": -2.13,
+      "z": 20.5
+    },
+    "width": 0.75,
+    "note": "acumulo multi-pista junto as mesas de pega"
+  },
+  "levels": [
+    {
+      "at": {
+        "x": -1.0,
+        "z": 1.6
+      },
+      "y": 3.3
+    },
+    {
+      "at": {
+        "x": -2.13,
+        "z": 23.8
+      },
+      "y": 3.3
+    },
+    {
+      "at": {
+        "x": -5.71,
+        "z": 23.4
+      },
+      "y": 3.3
+    },
+    {
+      "at": {
+        "x": -5.71,
+        "z": 18.4
+      },
+      "y": 0.9
+    },
+    {
+      "at": {
+        "x": -5.71,
+        "z": 8.0
+      },
+      "y": 0.9
+    }
+  ],
+  "note": "segue ao sul pelo mezanino e desce para a pista baixa de paletizacao manual",
+  "endStop": true
+},
+{
+  "id": "L1-E",
+  "name": "Saida de caixas para MESA e sorter",
+  "kind": "box",
+  "width": 0.55,
+  "points": [
+    {
+      "x": -1.0,
+      "z": 3.0
+    },
+    {
+      "x": 6.12,
+      "z": 3.0
+    },
+    {
+      "x": 6.12,
+      "z": -10.4
+    }
+  ],
+  "levels": [
+    {
+      "all": 3.3
+    }
+  ]
+},
+{
+  "id": "IQF",
+  "name": "Linha IQF para paletizacao automatica existente",
+  "kind": "box",
+  "width": 0.55,
+  "points": [
+    {
+      "x": -1.0,
+      "z": 2.27
+    },
+    {
+      "x": -5.71,
+      "z": 2.27
+    },
+    {
+      "x": -5.71,
+      "z": 22.6
+    },
+    {
+      "x": -6.8,
+      "z": 22.6
+    }
+  ],
+  "levels": [
+    {
+      "at": {
+        "x": -1.0,
+        "z": 2.27
+      },
+      "y": 3.3
+    },
+    {
+      "at": {
+        "x": -3.8,
+        "z": 2.27
+      },
+      "y": 4.5
+    },
+    {
+      "at": {
+        "x": -5.71,
+        "z": 22.6
+      },
+      "y": 4.5
+    },
+    {
+      "at": {
+        "x": -6.8,
+        "z": 22.6
+      },
+      "y": 4.5
+    }
+  ]
+},
+  {
+   "id": "L1-N",
+   "name": "Subida para a distribuição",
+   "kind": "box",
+   "width": 0.55,
+   "points": [
+    {
+     "x": 6.12,
+     "z": -10.4
+    },
+    {
+     "x": 6.12,
+     "z": -23.3
+    }
+   ],
+   "note": "atravessa a ALIM em y_dwg=84300 (cruzamento em nível com mesa de transferência); alimenta DIST-1..9 pela direita",
+   "levels": [
+    {
+     "all": 3.3
+    }
+   ]
+  },
+  {
+   "id": "MESA",
+   "name": "Mesa desviadora (rolos) para as linhas 2 e 3",
+   "kind": "box",
+   "width": 0.6,
+   "points": [
+    {
+     "x": 6.5,
+     "z": -10.4
+    },
+    {
+     "x": 4.0,
+     "z": -10.4
+    }
+   ],
+   "note": "mesa de roletes densos x_dwg 83000-85500; desvia caixas da L1 para M2/M3",
+   "levels": [
+    {
+     "all": 3.3
+    }
+   ]
+  },
+  {
+   "id": "F2",
+   "name": "Alimentação linha 2",
+   "kind": "box",
+   "width": 0.55,
+   "points": [
+    {
+     "x": 4.0,
+     "z": -10.4
+    },
+    {
+     "x": 1.13,
+     "z": -10.4
+    },
+    {
+     "x": 1.13,
+     "z": -7.2
+    }
+   ],
+   "levels": [
+    {
+     "at": {
+      "x": 4.0,
+      "z": -10.4
+     },
+     "y": 3.3
+    },
+    {
+     "at": {
+      "x": 1.13,
+      "z": -7.2
+     },
+     "y": 0.9
+    }
+   ],
+   "note": "descer distribuindo a inclinação no trecho y=82,4 + vertical"
+  },
+  {
+   "id": "F3",
+   "name": "Alimentação linha 3 (diagonal)",
+   "kind": "box",
+   "width": 0.55,
+   "points": [
+    {
+     "x": 5.3,
+     "z": -10.2
+    },
+    {
+     "x": 4.5,
+     "z": -9.3
+    },
+    {
+     "x": 4.05,
+     "z": -8.9
+    },
+    {
+     "x": 4.05,
+     "z": -7.2
+    }
+   ],
+   "cornerRadius": 0.4,
+   "levels": [
+    {
+     "at": {
+      "x": 5.3,
+      "z": -10.2
+     },
+     "y": 3.3
+    },
+    {
+     "at": {
+      "x": 4.05,
+      "z": -7.2
+     },
+     "y": 0.9
+    }
+   ]
+  },
+  {
+   "id": "M2-OUT",
+   "name": "Saída linha 2 → docas",
+   "kind": "box",
+   "width": 0.55,
+   "points": [
+    {
+     "x": 1.13,
+     "z": -1.3
+    },
+    {
+     "x": 1.13,
+     "z": 0.47
+    },
+    {
+     "x": -5.42,
+     "z": 0.47
+    },
+    {
+     "x": -5.42,
+     "z": -20.65
+    }
+   ],
+   "levels": [
+    {
+     "at": {
+      "x": 1.13,
+      "z": -1.3
+     },
+     "y": 0.9
+    },
+    {
+     "at": {
+      "x": 1.13,
+      "z": 0.47
+     },
+     "y": 0.9
+    },
+    {
+     "at": {
+      "x": -2.0,
+      "z": 0.47
+     },
+     "y": 3.3
+    },
+    {
+     "at": {
+      "x": -5.42,
+      "z": -20.65
+     },
+     "y": 3.3
+    }
+   ],
+   "note": "sai da máquina em H:900 e sobe (ELEVADO) antes de passar por cima da saída da M1 (x=-1)"
+  },
+  {
+   "id": "M3-OUT",
+   "name": "Saída linha 3 → docas",
+   "kind": "box",
+   "width": 0.55,
+   "points": [
+    {
+     "x": 4.05,
+     "z": -1.3
+    },
+    {
+     "x": 4.05,
+     "z": -0.75
+    },
+    {
+     "x": -4.73,
+     "z": -0.75
+    },
+    {
+     "x": -4.73,
+     "z": -20.65
+    }
+   ],
+   "levels": [
+    {
+     "at": {
+      "x": 4.05,
+      "z": -1.3
+     },
+     "y": 0.9
+    },
+    {
+     "at": {
+      "x": 2.86,
+      "z": -0.75
+     },
+     "y": 0.9
+    },
+    {
+     "at": {
+      "x": -0.2,
+      "z": -0.75
+     },
+     "y": 3.3
+    },
+    {
+     "at": {
+      "x": -4.73,
+      "z": -20.65
+     },
+     "y": 3.3
+    }
+   ],
+   "note": "sai da máquina em H:900 e sobe (ELEVADO) antes de passar por cima da saída da M1 (x=-1)"
+  },
+  {
+   "id": "DIST-1",
+   "name": "Pulmão / distribuição 1",
+   "kind": "box",
+   "width": 0.75,
+   "points": [
+    {
+     "x": 6.12,
+     "z": -22.673
+    },
+    {
+     "x": 2.29,
+     "z": -22.673
+    }
+   ],
+   "note": "acumula e libera para o coletor (sentido -X)",
+   "levels": [
+    {
+     "all": 3.3
+    }
+   ]
+  },
+  {
+   "id": "DIST-2",
+   "name": "Pulmão / distribuição 2",
+   "kind": "box",
+   "width": 0.75,
+   "points": [
+    {
+     "x": 6.12,
+     "z": -21.469
+    },
+    {
+     "x": 2.29,
+     "z": -21.469
+    }
+   ],
+   "note": "acumula e libera para o coletor (sentido -X)",
+   "levels": [
+    {
+     "all": 3.3
+    }
+   ]
+  },
+  {
+   "id": "DIST-3",
+   "name": "Pulmão / distribuição 3",
+   "kind": "box",
+   "width": 0.75,
+   "points": [
+    {
+     "x": 6.12,
+     "z": -20.265
+    },
+    {
+     "x": 2.29,
+     "z": -20.265
+    }
+   ],
+   "note": "acumula e libera para o coletor (sentido -X)",
+   "levels": [
+    {
+     "all": 3.3
+    }
+   ]
+  },
+  {
+   "id": "DIST-4",
+   "name": "Pulmão / distribuição 4",
+   "kind": "box",
+   "width": 0.75,
+   "points": [
+    {
+     "x": 6.12,
+     "z": -19.061
+    },
+    {
+     "x": 2.29,
+     "z": -19.061
+    }
+   ],
+   "note": "acumula e libera para o coletor (sentido -X)",
+   "levels": [
+    {
+     "all": 3.3
+    }
+   ]
+  },
+  {
+   "id": "DIST-5",
+   "name": "Pulmão / distribuição 5",
+   "kind": "box",
+   "width": 0.75,
+   "points": [
+    {
+     "x": 6.12,
+     "z": -17.857
+    },
+    {
+     "x": 2.29,
+     "z": -17.857
+    }
+   ],
+   "note": "acumula e libera para o coletor (sentido -X)",
+   "levels": [
+    {
+     "all": 3.3
+    }
+   ]
+  },
+  {
+   "id": "DIST-6",
+   "name": "Pulmão / distribuição 6",
+   "kind": "box",
+   "width": 0.75,
+   "points": [
+    {
+     "x": 6.12,
+     "z": -16.653
+    },
+    {
+     "x": 2.29,
+     "z": -16.653
+    }
+   ],
+   "note": "acumula e libera para o coletor (sentido -X)",
+   "levels": [
+    {
+     "all": 3.3
+    }
+   ]
+  },
+  {
+   "id": "DIST-7",
+   "name": "Pulmão / distribuição 7",
+   "kind": "box",
+   "width": 0.75,
+   "points": [
+    {
+     "x": 6.12,
+     "z": -15.449
+    },
+    {
+     "x": 2.29,
+     "z": -15.449
+    }
+   ],
+   "note": "acumula e libera para o coletor (sentido -X)",
+   "levels": [
+    {
+     "all": 3.3
+    }
+   ]
+  },
+  {
+   "id": "DIST-8",
+   "name": "Pulmão / distribuição 8",
+   "kind": "box",
+   "width": 0.75,
+   "points": [
+    {
+     "x": 6.12,
+     "z": -14.245
+    },
+    {
+     "x": 2.29,
+     "z": -14.245
+    }
+   ],
+   "note": "acumula e libera para o coletor (sentido -X)",
+   "levels": [
+    {
+     "all": 3.3
+    }
+   ]
+  },
+  {
+   "id": "DIST-9",
+   "name": "Pulmão / distribuição 9",
+   "kind": "box",
+   "width": 0.75,
+   "points": [
+    {
+     "x": 6.12,
+     "z": -13.041
+    },
+    {
+     "x": 2.29,
+     "z": -13.041
+    }
+   ],
+   "note": "acumula e libera para o coletor (sentido -X)",
+   "levels": [
+    {
+     "all": 3.3
+    }
+   ]
+  },
+  {
+   "id": "SPINE",
+   "name": "Coletor (sobe) e retorno pelo topo até a girafa",
+   "kind": "box",
+   "width": 0.55,
+   "points": [
+    {
+     "x": 2.29,
+     "z": -12.3
+    },
+    {
+     "x": 2.29,
+     "z": -24.98
+    },
+    {
+     "x": -4.66,
+     "z": -24.98
+    },
+    {
+     "x": -4.66,
+     "z": -23.43
+    }
+   ],
+   "note": "recebe DIST-1..9 pelo lado leste",
+   "levels": [
+    {
+     "all": 3.3
+    }
+   ]
+  },
+  {
+   "id": "RECIRC",
+   "name": "Recirculação girafa → coletor",
+   "kind": "box",
+   "width": 0.55,
+   "points": [
+    {
+     "x": -3.91,
+     "z": -20.65
+    },
+    {
+     "x": -3.91,
+     "z": -11.46
+    },
+    {
+     "x": 2.29,
+     "z": -11.46
+    },
+    {
+     "x": 2.29,
+     "z": -12.3
+    }
+   ],
+   "levels": [
+    {
+     "all": 3.3
+    }
+   ]
+  },
+  {
+   "id": "AUX",
+   "name": "Ramal auxiliar leste (estático)",
+   "kind": "box",
+   "width": 0.55,
+   "points": [
+    {
+     "x": 6.5,
+     "z": -10.4
+    },
+    {
+     "x": 7.65,
+     "z": -10.4
+    },
+    {
+     "x": 7.65,
+     "z": -5.7
+    }
+   ],
+   "levels": [
+    {
+     "at": {
+      "x": 6.5,
+      "z": -10.4
+     },
+     "y": 3.3
+    },
+    {
+     "at": {
+      "x": 7.65,
+      "z": -8.5
+     },
+     "y": 0.9
+    },
+    {
+     "at": {
+      "x": 7.65,
+      "z": -5.7
+     },
+     "y": 0.9
+    }
+   ]
+  },
+  {
+   "id": "ALIM-A",
+   "name": "Esteira elevada A (sai do pavimento superior)",
+   "kind": "existing",
+   "width": 0.55,
+   "points": [
+    {
+     "x": 14.55,
+     "z": -19.6
+    },
+    {
+     "x": 14.55,
+     "z": -12.3
+    }
+   ],
+   "levels": [
+    {
+     "at": {
+      "x": 14.55,
+      "z": -19.6
+     },
+     "y": 4.6
+    },
+    {
+     "at": {
+      "x": 14.55,
+      "z": -16.0
+     },
+     "y": 3.3
+    },
+    {
+     "at": {
+      "x": 14.55,
+      "z": -12.3
+     },
+     "y": 3.3
+    }
+   ],
+   "mergeInto": "ALIM",
+   "note": "girafa: desce do pavimento superior (parede norte) até 3,3"
+  },
+  {
+   "id": "ALIM-B",
+   "name": "Esteira elevada B (sai do pavimento superior)",
+   "kind": "existing",
+   "width": 0.55,
+   "points": [
+    {
+     "x": 16.15,
+     "z": -19.6
+    },
+    {
+     "x": 16.15,
+     "z": -12.3
+    }
+   ],
+   "levels": [
+    {
+     "at": {
+      "x": 16.15,
+      "z": -19.6
+     },
+     "y": 4.6
+    },
+    {
+     "at": {
+      "x": 16.15,
+      "z": -16.0
+     },
+     "y": 3.3
+    },
+    {
+     "at": {
+      "x": 16.15,
+      "z": -12.3
+     },
+     "y": 3.3
+    }
+   ],
+   "mergeInto": "ALIM"
+  }
+ ],
+ "dockUnit": {
+  "id": "GF-01",
+  "name": "Girafa / expedição (doca)",
+  "minX": -5.4,
+  "maxX": -3.64,
+  "minZ": -23.43,
+  "maxZ": -20.65,
+  "note": "junção elevada (3,3) das linhas M2-OUT, M3-OUT e SPINE; girafa descendo para oeste até a porta da doca (x_dwg 72600, y_dwg 94000) na altura do caminhão 1,2 m; parte volta pela RECIRC"
+ },
+ "cells": [
+  {
+   "id": "C01",
+   "carouselCenter": {
+    "x": 3.34,
+    "z": 9.6
+   },
+   "envelopeRadius": 2.65,
+   "pickTable": {
+    "minX": -1.2,
+    "maxX": 1.2,
+    "minZ": 8.8,
+    "maxZ": 10.4,
+    "y": 3.3
+   },
+   "pickFrom": "L1",
+   "pickAt": {
+    "x": -2.13,
+    "z": 9.6
+   },
+   "note": "mesa de camada ELEVADA (ponte do mezanino) alimentada pela L1 elevada; robô na coluna central; carrossel no piso; palete completo sai reto para LESTE (+X) até x≤7,5; magazine de vazios a leste"
+  },
+  {
+   "id": "C02",
+   "carouselCenter": {
+    "x": 3.34,
+    "z": 15.66
+   },
+   "envelopeRadius": 2.65,
+   "pickTable": {
+    "minX": -1.2,
+    "maxX": 1.2,
+    "minZ": 13.4,
+    "maxZ": 15.0,
+    "y": 3.3
+   },
+   "pickFrom": "L1",
+   "pickAt": {
+    "x": -2.13,
+    "z": 14.2
+   },
+   "note": "mesa de camada ELEVADA (ponte do mezanino) alimentada pela L1 elevada; robô na coluna central; carrossel no piso; palete completo sai reto para LESTE (+X) até x≤7,5; magazine de vazios a leste"
+  }
+ ],
+ "freeAreasForEquipment": {
+  "controlRoom": {
+   "minX": 4.2,
+   "maxX": 7.8,
+   "minZ": 21.5,
+   "maxZ": 25.5
+  },
+  "note": "sala de software no canto SE do galpão, porta voltada para as células"
+ },
+ "manualPalletizing": [
+  {
+   "id": "PM-01",
+   "lane": "L1",
+   "laneAt": {
+    "x": -5.71,
+    "z": 11.8
+   },
+   "laneY": 0.9,
+   "pallets": {
+    "minX": -4.4,
+    "maxX": -3.4,
+    "minZ": 10.59,
+    "maxZ": 13.06
+   },
+   "operatorAt": {
+    "x": -5.1,
+    "z": 11.8
+   },
+   "note": "2 paletes; operador entre a esteira (H:900) e os paletes"
+  },
+  {
+   "id": "PM-02",
+   "lane": "L1",
+   "laneAt": {
+    "x": -5.71,
+    "z": 15.9
+   },
+   "laneY": 0.9,
+   "pallets": {
+    "minX": -4.4,
+    "maxX": -3.4,
+    "minZ": 14.64,
+    "maxZ": 17.13
+   },
+   "operatorAt": {
+    "x": -5.1,
+    "z": 15.9
+   }
+  }
+ ],
+ "mezzanines": [
+  {
+   "id": "MZ-ROBOS",
+   "name": "Mezanino das mesas de pega",
+   "floorY": 2.7,
+   "minX": -3.1,
+   "maxX": 1.4,
+   "minZ": 2.9,
+   "maxZ": 24.6,
+   "walkable": true,
+   "note": "sob a L1 elevada (x_dwg 76870) e as pontes das mesas; não pode invadir o envelope dos carrosséis (raio 2,65) — recortar"
+  },
+  {
+   "id": "MZ-DIST",
+   "name": "Mezanino da distribuição",
+   "floorY": 2.7,
+   "minX": 1.7,
+   "maxX": 6.8,
+   "minZ": -25.5,
+   "maxZ": -12.7,
+   "walkable": true,
+   "note": "sob os 9 pulmões e o coletor"
+  }
+ ],
+ "elevatedSupports": "demais trechos HIGH: pórticos (2 colunas + travessa) a cada ~2,5 m, sem cair sobre outras esteiras/máquinas/passagens",
+ "stairs": [
+  {
+   "id": "ESC-01",
+   "to": "MZ-ROBOS",
+   "near": {
+    "x": -3.1,
+    "z": 5.5
+   }
+  },
+  {
+   "id": "ESC-02",
+   "to": "MZ-DIST",
+   "near": {
+    "x": 1.5,
+    "z": -18.0
+   }
+  }
+ ],
+ "building": {
+  "name": "Galpão da expedição",
+  "height": 8.0,
+  "wallThickness": 0.25,
+  "footprint": [
+   {
+    "x": -6.4,
+    "z": 26.0
+   },
+   {
+    "x": 8.3,
+    "z": 26.0
+   },
+   {
+    "x": 8.3,
+    "z": -10.0
+   },
+   {
+    "x": 18.0,
+    "z": -10.0
+   },
+   {
+    "x": 18.0,
+    "z": -26.0
+   },
+   {
+    "x": -6.4,
+    "z": -26.0
+   }
+  ],
+  "westDocks": {
+   "wallX": -6.4,
+   "sawtoothDocks": [
+    {
+     "from": -5.0,
+     "to": -7.3
+    },
+    {
+     "from": -11.3,
+     "to": -13.6
+    },
+    {
+     "from": -17.5,
+     "to": -19.8
+    }
+   ],
+   "note": "3 docas em dente de serra a 45° (como na planta), cada uma com porta seccional e nivelador"
+  },
+  "note": "SÓ esta área. Tesouras/terças como o Building da FabricaVirtual. Nada de planta pintada no piso."
+ }
+}

@@ -1,0 +1,817 @@
+{
+  "conventions": "Unidades em metros e graus. Piso = plano XZ, Y = altura. yaw_deg 0 = fluxo para +X; 90 = fluxo para -Z; -90 = fluxo para +Z. Curva: angle_deg positivo vira à DIREITA (vista de cima), negativo à ESQUERDA. Esteira reta: position = centro; curva: position = ponta de entrada. Pontos de conexão: 'in' (entrada) e 'out' (saída); junções têm 'side'; carrossel tem 'in','out','pick-N'. Toda edição entra no desfazer (Ctrl+Z) do editor.",
+  "tools": [
+    {
+      "name": "layout_status",
+      "where": "server",
+      "description": "Mostra se a aba do editor Teknike Layout Manager está conectada ao MCP, a URL dela e o projeto aberto. Use primeiro se algo falhar.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "get_layout",
+      "description": "Lê o projeto aberto: nome, árvore de grupos (setores/linhas) e todos os equipamentos com id, tipo, nome, posição, yaw_deg, medidas (params), ligações e pontos de conexão no mundo. Use antes de editar.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "group_id": {
+            "type": "string",
+            "description": "Só os itens deste grupo (opcional)."
+          },
+          "attributes": {
+            "type": "boolean",
+            "description": "Incluir attributes de cada equipamento (padrão false)."
+          },
+          "points": {
+            "type": "boolean",
+            "description": "Incluir pontos de conexão no mundo (padrão true)."
+          }
+        }
+      }
+    },
+    {
+      "name": "get_equipment",
+      "description": "Detalhes completos (JSON) de um ou mais equipamentos ou grupos pelo id.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "ids"
+        ],
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "list_catalog",
+      "description": "Lista a biblioteca de peças (id, grupo, nome, descrição): esteiras do kit Teknike, retas, altas, curvas, rampas, junções, sorters, nórias, carrossel paletizador, mosaico, Robopac, transportador de paletes, empilhadeiras.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "group": {
+            "type": "string",
+            "description": "Filtrar por grupo (ex.: 'Curvas')."
+          }
+        }
+      }
+    },
+    {
+      "name": "add_catalog_item",
+      "description": "Insere uma peça da biblioteca (list_catalog) em x,z com rotação. Peças com várias partes vêm ligadas entre si. Opcionalmente encaixa a entrada na saída de um equipamento existente (attach_to).",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "item"
+        ],
+        "properties": {
+          "item": {
+            "type": "string",
+            "description": "id do catálogo, ex.: kitBelt, c90d, carousel, robopac."
+          },
+          "x": {
+            "type": "number"
+          },
+          "z": {
+            "type": "number"
+          },
+          "yaw_deg": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "group_id": {
+            "type": "string",
+            "description": "Grupo destino (padrão: raiz)."
+          },
+          "attach_to": {
+            "type": "object",
+            "description": "Encaixa a entrada da peça neste ponto (ignora x,z,yaw).",
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "point": {
+                "type": "string",
+                "description": "Ponto do equipamento existente (padrão 'out')."
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "replace_equipment",
+      "description": "Substitui um equipamento por um item da biblioteca (list_catalog), como o botão \"Substituir por…\" das propriedades: a peça nova entra no lugar (esteira/curva: mesma entrada, direção e altura de topo; outros: mesmo centro e giro), herda tag, grupo e origem de caixas, e as ligações são refeitas nas portas que caírem perto. Um passo de desfazer.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "id",
+          "item"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "id do equipamento a substituir"
+          },
+          "item": {
+            "type": "string",
+            "description": "id do catálogo, ex.: kitMerge2, kitMerge3, kitBelt"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "build_line",
+      "description": "Constrói uma linha de esteiras encadeadas (retas e curvas), já ligadas entre si, e opcionalmente continua a partir da saída de um equipamento existente. Ex.: steps [{straight:4},{curve:90},{straight:3}].",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "steps"
+        ],
+        "properties": {
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "straight": {
+                  "type": "number",
+                  "description": "Comprimento da reta (m)."
+                },
+                "curve": {
+                  "type": "number",
+                  "description": "Ângulo da curva em graus (+ direita, - esquerda)."
+                },
+                "radius": {
+                  "type": "number",
+                  "description": "Raio da curva (padrão 1,2 m)."
+                },
+                "rise": {
+                  "type": "number",
+                  "description": "Reta vira rampa: desnível da saída em m (+ sobe)."
+                }
+              }
+            }
+          },
+          "x": {
+            "type": "number"
+          },
+          "z": {
+            "type": "number"
+          },
+          "yaw_deg": {
+            "type": "number",
+            "description": "Direção inicial do fluxo."
+          },
+          "attach_to": {
+            "type": "object",
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "point": {
+                "type": "string"
+              }
+            },
+            "description": "Começa na saída deste equipamento (ignora x,z,yaw_deg; herda a altura)."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "belt",
+              "modular",
+              "roller",
+              "EMB",
+              "LIS",
+              "ROL",
+              "ARB30",
+              "PAL",
+              "NOR"
+            ],
+            "description": "belt/modular/roller = kit oficial Teknike (padrão belt). Os demais = tipos TKF5."
+          },
+          "width": {
+            "type": "number",
+            "description": "Largura (padrão 0,6 m)."
+          },
+          "height": {
+            "type": "number",
+            "description": "Altura do topo (padrão 0,8 m)."
+          },
+          "name": {
+            "type": "string",
+            "description": "Nome base das peças (padrão 'Esteira')."
+          },
+          "group_id": {
+            "type": "string"
+          },
+          "new_group": {
+            "type": "string",
+            "description": "Cria uma Linha com este nome e põe as peças nela."
+          },
+          "source": {
+            "type": "boolean",
+            "description": "Marca a primeira peça como 'Origem de caixas' (onde a simulação gera produtos)."
+          }
+        }
+      }
+    },
+    {
+      "name": "add_equipment",
+      "description": "Cria um equipamento genérico de qualquer tipo com medidas livres (conveyor, curve, elevator, carousel, mosaic, robopac, machine, vehicle). Prefira add_catalog_item/build_line para peças padrão.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "conveyor",
+              "curve",
+              "elevator",
+              "carousel",
+              "mosaic",
+              "robopac",
+              "machine",
+              "vehicle",
+              "model"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          },
+          "z": {
+            "type": "number"
+          },
+          "yaw_deg": {
+            "type": "number"
+          },
+          "params": {
+            "type": "object",
+            "description": "conveyor: length,width,height[,rise]; curve: radius,angle_deg,width,height; outros: length,width,height."
+          },
+          "attributes": {
+            "type": "object",
+            "description": "Ex.: {TKF5_TIPO:'ROL'}, {MACHINE:'DETECTOR'}, {JUNCAO:'MERGE_E'}."
+          },
+          "group_id": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "update_equipment",
+      "description": "Edita propriedades de um equipamento: nome, tag, posição, yaw, medidas (params, mescla), atributos (mescla; null apaga), oculto, bloqueado. Para curvas use params.angle_deg. Params úteis: spawn=1 (origem de caixas), spawnInterval (s), rise (rampa). Inverter o sentido do fluxo: attributes {FLUXO:\"INVERSO\"}. Paletização manual (igual ao FabricaVirtual): no sorter, attributes {MANUAL_PAL:'LATERAL'|'RETO', MANUAL_CADA:'N'} marca o início (quais caixas e 1 a cada N); nas esteiras, {MANUAL:'COLETA'} (pega na mão, 2 paletes ao lado; MANUAL_LADO:'E'|'D', MANUAL_AUTO:'0' desliga o operador automático) ou {MANUAL:'FIM'} (as caixas saem da simulação).",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "tag": {
+            "type": "string"
+          },
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          },
+          "z": {
+            "type": "number"
+          },
+          "yaw_deg": {
+            "type": "number"
+          },
+          "params": {
+            "type": "object"
+          },
+          "attributes": {
+            "type": "object"
+          },
+          "hidden": {
+            "type": "boolean"
+          },
+          "locked": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "name": "update_group",
+      "description": "Renomeia, oculta ou bloqueia um grupo (setor/linha/grupo).",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "hidden": {
+            "type": "boolean"
+          },
+          "locked": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "name": "transform",
+      "description": "Move (dx,dz em m) e/ou gira (rotate_deg em torno do centro do conjunto) vários equipamentos ou grupos juntos, como no editor.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "ids"
+        ],
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "dx": {
+            "type": "number"
+          },
+          "dz": {
+            "type": "number"
+          },
+          "rotate_deg": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "name": "delete",
+      "description": "Exclui equipamentos ou grupos (com o conteúdo). Ctrl+Z desfaz.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "ids"
+        ],
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "duplicate",
+      "description": "Duplica equipamentos ou grupos (ligações internas preservadas). Devolve os novos ids.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "ids"
+        ],
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "connect",
+      "description": "Liga a saída de um equipamento à entrada de outro. Com move=true (padrão) o destino é movido/girado para encostar exatamente no ponto de origem.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "from_id",
+          "to_id"
+        ],
+        "properties": {
+          "from_id": {
+            "type": "string"
+          },
+          "from_point": {
+            "type": "string",
+            "description": "padrão 'out'"
+          },
+          "to_id": {
+            "type": "string"
+          },
+          "to_point": {
+            "type": "string",
+            "description": "padrão 'in'"
+          },
+          "move": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "name": "disconnect",
+      "description": "Desfaz ligações de um equipamento (todas, ou só com other_id).",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "other_id": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "create_group",
+      "description": "Cria um setor, linha ou grupo e opcionalmente move itens para dentro.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "sector",
+              "line",
+              "group"
+            ]
+          },
+          "parent_id": {
+            "type": "string"
+          },
+          "children": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "move_to_group",
+      "description": "Move equipamentos/grupos para outro grupo na árvore.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "ids",
+          "group_id"
+        ],
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "group_id": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "select",
+      "description": "Seleciona itens no editor (o usuário vê o contorno) e opcionalmente leva a câmera até eles.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "focus": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "name": "camera",
+      "description": "Posiciona a câmera do usuário: enquadrar o layout todo, itens específicos ou um ponto; alternar vista superior 2D.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "frame": {
+            "type": "string",
+            "enum": [
+              "layout",
+              "items",
+              "point"
+            ]
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "x": {
+            "type": "number"
+          },
+          "z": {
+            "type": "number"
+          },
+          "span": {
+            "type": "number"
+          },
+          "top": {
+            "type": "boolean",
+            "description": "true = vista superior 2D; false = 3D."
+          }
+        }
+      }
+    },
+    {
+      "name": "screenshot",
+      "description": "Olhos na plataforma: captura a cena 3D como imagem. view: current (o que o usuário vê), iso (3D enquadrando), top (planta de cima), front, side. Pode enquadrar ids específicos.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "view": {
+            "type": "string",
+            "enum": [
+              "current",
+              "iso",
+              "top",
+              "front",
+              "side"
+            ]
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "width": {
+            "type": "number",
+            "description": "padrão 1280"
+          },
+          "height": {
+            "type": "number",
+            "description": "padrão 800"
+          }
+        }
+      }
+    },
+    {
+      "name": "simulation",
+      "description": "Liga/desliga a simulação de fluxo de produtos e lê estatísticas (circulando, entregues, parados, avisos). Com seconds, espera esse tempo antes de responder. A simulação só gera caixas numa esteira marcada como origem (params.spawn=1, via update_equipment ou build_line source:true); intervalo opcional em params.spawnInterval (s). Leia os warnings: dizem por que algo está parado.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "action"
+        ],
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "start",
+              "stop",
+              "status"
+            ]
+          },
+          "speed": {
+            "type": "number",
+            "description": "1 a 16×"
+          },
+          "seconds": {
+            "type": "number",
+            "description": "Esperar N segundos (máx. 60) e devolver as estatísticas."
+          }
+        }
+      }
+    },
+    {
+      "name": "layout_issues",
+      "description": "Pendências do layout: pontas soltas, vãos entre esteiras, máquinas não identificadas, ligações quebradas.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "view_options",
+      "description": "Liga/desliga recursos da vista: galpão (building), marcadores do DWG (markers).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "building": {
+            "type": "boolean"
+          },
+          "markers": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "name": "history",
+      "description": "Desfazer ou refazer passos do editor.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "action"
+        ],
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "undo",
+              "redo"
+            ]
+          },
+          "steps": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "name": "new_project",
+      "description": "Abre um projeto novo em branco no editor (descarta o atual sem perguntar se discard=true; sem isso falha quando há alterações não salvas).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "discard": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "name": "set_project_name",
+      "description": "Renomeia o projeto aberto.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "get_project_json",
+      "description": "Devolve o projeto inteiro (.l3d) em JSON.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "load_project_json",
+      "description": "Substitui o projeto aberto por um JSON .l3d (validado e migrado).",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "json"
+        ],
+        "properties": {
+          "json": {
+            "type": "string"
+          },
+          "file_name": {
+            "type": "string"
+          },
+          "discard": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "name": "save_project_file",
+      "where": "server",
+      "description": "Salva o projeto aberto num arquivo .l3d no disco desta máquina (caminho absoluto). Sem overwrite=true não sobrescreve arquivo existente.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "path"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "overwrite": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "name": "open_project_file",
+      "where": "server",
+      "description": "Abre no editor um arquivo .l3d do disco desta máquina.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "path"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "discard": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "name": "patch_project",
+      "description": "Escape para o que nenhuma ferramenta cobre: aplica operações JSON Patch (RFC 6902: add, replace, remove, test) direto no projeto .l3d, num único passo de desfazer, e valida o resultado. Caminhos como /equipment/<id>/params/length, /equipment/<id>/attributes/TAG, /groups/<id>/name, /name. Veja a estrutura com get_project_json ou get_equipment.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "ops"
+        ],
+        "properties": {
+          "ops": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "op",
+                "path"
+              ],
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "enum": [
+                    "add",
+                    "replace",
+                    "remove",
+                    "test"
+                  ]
+                },
+                "path": {
+                  "type": "string"
+                },
+                "value": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

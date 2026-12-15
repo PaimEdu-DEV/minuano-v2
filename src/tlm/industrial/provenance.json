@@ -1,0 +1,253 @@
+[
+  {
+    "source": "VibraFoods3D/src/assets/OfficialPalletizerAsset.js",
+    "sha256": "2e1338a4d445c99c7f36037b5b8079c6d779bc920f6ddd4a89bb304f335ac4c0"
+  },
+  {
+    "source": "VibraFoods3D/src/palletizer/PalletizerController.js",
+    "sha256": "d7e5794b5b8f756c968e6b21b7ddccf5d2a4bbd28ab033f77285c0fadfbc1aa4"
+  },
+  {
+    "source": "VibraFoods3D/src/palletizer/Tools.js",
+    "sha256": "28bc80046c502bf572212834017e21e0675dd7f0c0c3ec9dee25e721f24bfa48"
+  },
+  {
+    "source": "VibraFoods3D/src/scene/Prims.js",
+    "sha256": "b8ae03a5a028613f9f240cfb908b920b1e3b679b6fa0ebf50477715b599059e2"
+  },
+  {
+    "source": "VibraFoods3D/src/materials/MaterialLibrary.js",
+    "sha256": "6ffbc948e04c037b57e7026016b8bd46fba73174f89bb1bf52a974d4d6127829"
+  },
+  {
+    "source": "VibraFoods3D/src/materials/textures.js",
+    "sha256": "811088dc4a7b952dc817143d410780c096a64263abaf2cccd738396fadc3f3c8"
+  },
+  {
+    "source": "VibraFoods3D/src/palletizer/LayerGripper.js",
+    "sha256": "5807a3bbe9ff74c66697265a63b1676d8981c18f82bd4360f9c839bcdb1baf48"
+  },
+  {
+    "source": "VibraFoods3D/src/systems/Optimizer.js",
+    "sha256": "19975af95b5667f86d2ee6e66f235a40ee2c958dd14c6affc33cc5d6725c6a6b"
+  },
+  {
+    "source": "VibraFoods3D/src/animation/Tween.js",
+    "sha256": "42649ebdb765efe62a9cca1626cfe1bf3cf88b72daeeb4221437bcd89e57df91"
+  },
+  {
+    "source": "VibraFoods3D/src/palletizer/RollerGripper.js",
+    "sha256": "f3f4d2650f8d4c1d64d5f3a412c545fdfecffad385e2714ddf715d3c386a87b3"
+  },
+  {
+    "source": "VibraFoods3D/src/conveyors/LayerFormingTable.js",
+    "sha256": "1e3e32431b3fbaee6a45a4d483f3c15f91786ac9fd78b2aa22e45ea49579e07e"
+  },
+  {
+    "source": "VibraFoods3D/src/sensors/IndustrialSensor.js",
+    "sha256": "e16bc24d4b1cec7088663c1cbe443ecd820840b7533df1ae2c1d5bf1959beae3"
+  },
+  {
+    "source": "VibraFoods3D/src/products/Box.js",
+    "sha256": "4bea92c45e13cb9129c4e95771702c12c8877f67d1d3b5f9d211cce2ee9d9ab5"
+  },
+  {
+    "source": "VibraFoods3D/src/config/industrialConfig.js",
+    "sha256": "3d8fbd615160351fdd671c673ee6bc458ee34b448bf484711d86f16e853f226c"
+  },
+  {
+    "source": "VibraFoods3D/src/systems/ProductBank.js",
+    "sha256": "892e71701c55d1ae8f4d995afd135e8dbbce0b0fca88b34dc8bb01b078ea7895"
+  },
+  {
+    "source": "VibraFoods3D/src/pallets/StretchFilm.js",
+    "sha256": "51ab81862e4f4cc2077f506fbe3ced00802584727777203f26f11ce60117cd44"
+  },
+  {
+    "source": "VibraFoods3D/src/pallets/PalletPattern.js",
+    "sha256": "743f91b6cb8a6a4ac4f91b92a7aa079ead1544167616f0c21070f383a52799af"
+  },
+  {
+    "source": "VibraFoods3D/src/conveyors/ConveyorSections.js",
+    "sha256": "fd8fa40fa66e10c2e306b00643209305f28be37c04cfe5aa1b8232bda1332345"
+  },
+  {
+    "source": "VibraFoods3D/src/conveyors/ConveyorPath.js",
+    "sha256": "5a1eeacff8cacf4d12e84101fd7f795795f4b6b30149b317c2c092186dbe67c5"
+  },
+  {
+    "source": "VibraFoods3D/src/conveyors/RotoplatWrapper.js",
+    "sha256": "c9054f104d32a5f6f1788ccec2477bdd8eef4635dc3fcaa2b8a9a6fba4b6534c"
+  },
+  {
+    "source": "VibraFoods3D/src/pallets/PalletMagazine.js",
+    "sha256": "d63ca4679a583434ba9a2fc2940dbaf5862aae3b03293ec62a809e3ad4d65597"
+  },
+  {
+    "source": "VibraFoods3D/src/pallets/Pallet.js",
+    "sha256": "682b9d5e0d3950cab4163a7497b85cd421ee1fcfdd9d6a786a47050c122e405e"
+  },
+  {
+    "source": "VibraFoods3D/src/safety/SafetyFence.js",
+    "sha256": "8290623b2ce42585a58635f8ae3404ec39c6ed14a6f49738fdda0316b892b7b5"
+  },
+  {
+    "source": "VibraFoods3D/src/safety/SafetyDoor.js",
+    "sha256": "60a17870c11138b609b04e2db3f0102f9f06d943baeb50984c2f7ee012edd2b0"
+  },
+  {
+    "source": "VibraFoods3D/src/systems/LayerCellController.js",
+    "sha256": "69258cd20e558483a187fc3d51a743db7bd78d43d937aa9524f0cdc69354919f"
+  },
+  {
+    "source": "VibraFoods3D/src/systems/CellController.js",
+    "sha256": "c1d16b9b3aba3f93941e395bd7c8af020aafa642ff5e11c73a06eafdf190377b"
+  },
+  {
+    "source": "VibraFoods3D/src/carousel/OfficialCarousel.js",
+    "sha256": "a1064146d50fcb91bc7ed75a148612f85757ab992caf23e5971686511de8fda0"
+  },
+  {
+    "source": "VibraFoods3D/src/carousel/CarouselPalletizer.js",
+    "sha256": "0a713f989f9816db067157378a9177ffa7de9c2e5dacaa53d6eea8631cfe53b0"
+  },
+  {
+    "source": "VibraFoods3D/src/carousel/CarouselPosition.js",
+    "sha256": "b45fc1d69275c279f5df3d3632ff2c70155d8df83d935e337b241dddc95ea21d"
+  },
+  {
+    "source": "VibraFoods3D/src/conveyors/PalletConveyor.js",
+    "sha256": "1e8ba6e00d0e776e31a8cd19108a9d5f1a9192ffd0a81c168c2ebada99eaf41a"
+  },
+  {
+    "source": "Teknike-Minuano/src/minuano/MinuanoLayoutAsset.js",
+    "sha256": "caa4374b29688d521219e00f8665253055c40662a8c4ced77c3cac73bb542664"
+  },
+  {
+    "source": "VibraFoods3D/public/assets/teknike/palletizer/PMI.vr.glb",
+    "sha256": "df9063e747c2b82d99192977335dd8cc01031ae4cb7ae32e23ecdc2d8d926530"
+  },
+  {
+    "source": "VibraFoods3D/public/assets/vibra/rotoplat.glb",
+    "sha256": "dfa90b41b20ed0f158b80959da2a06cbfa7d23ff2da226dca99ed55e5e14a3f0"
+  },
+  {
+    "source": "Teknike-Minuano/public/assets/minuano/minuano.glb",
+    "sha256": "13a84136ce6b85d1220c1058467e178edbaee74dbbf6e4b4d24cf4ca9651b20b"
+  },
+  {
+    "source": "VibraFoods3D/src/conveyors/Conveyor.js",
+    "sha256": "cfae17affe4ca9cffac47e41a06320893f9edeb75156171c60ece57c653c35b4"
+  },
+  {
+    "source": "VibraFoods3D/src/conveyors/MergeConveyor.js",
+    "sha256": "d1b0ded56c44f44e0741a31fb5605e2f1ad95ca413bf52c65b28fd282263f018"
+  },
+  {
+    "source": "VibraFoods3D/src/conveyors/BoxTraffic.js",
+    "sha256": "d26128d9c2c20e815db79bee899c7c2169c1145a675d25f8468dea67ff0fe7a5"
+  },
+  {
+    "source": "VibraFoods3D/src/conveyors/VibraBoxNetwork.js",
+    "sha256": "b0fb0c9dc4244925021888616e190728025594e74ee656811c76feb007e3a52f",
+    "usage": "reference algorithms/parameters adapted to layout graph; fixed plant supervisor not copied"
+  },
+  {
+    "source": "VibraFoods3D/src/conveyors/PolylineConveyor.js",
+    "sha256": "480d9eceef212ec35466873dfbca218a16daf2853cba33b07265c2fbc179c542",
+    "usage": "reference algorithms/parameters adapted to layout graph; fixed plant supervisor not copied"
+  },
+  {
+    "source": "Teknike-Minuano/src/minuano/MinuanoBoxNetwork.js",
+    "sha256": "7f859a99a709d7dc97a9606e6e0c2abc582ebc7e3da15b1d968de90207a2401e",
+    "usage": "reference algorithms/parameters adapted to layout graph; fixed plant supervisor not copied"
+  },
+  {
+    "source": "Teknike-Minuano/src/conveyors/PolylineConveyor.js",
+    "sha256": "f58ec37cea11f1942947012ca723d5e5ed69df981d7f9ef3dba90002ba54515d",
+    "usage": "reference algorithms/parameters adapted to layout graph; fixed plant supervisor not copied"
+  },
+  {
+    "source": "BoxPrint3D/src/conveyors/BoxPrintNetwork.js",
+    "sha256": "4c802c349e42592a4f7727cc87d05af74699c49de0bc56bd91d515ad9a198cee",
+    "usage": "reference algorithms/parameters adapted to layout graph; fixed plant supervisor not copied"
+  },
+  {
+    "source": "BoxPrint3D/src/systems/LayerCellController.js",
+    "sha256": "8f54dbc387627bff739d3007027333c38b09414e0b0bf61006704840a0925c10",
+    "usage": "BoxPrint cell sequencing, rigid release and table. Layout transforms, packed custom formats and 12-position variant adapted."
+  },
+  {
+    "source": "BoxPrint3D/src/systems/CellController.js",
+    "sha256": "c1d16b9b3aba3f93941e395bd7c8af020aafa642ff5e11c73a06eafdf190377b",
+    "usage": "BoxPrint cell sequencing, rigid release and table. Layout transforms, packed custom formats and 12-position variant adapted."
+  },
+  {
+    "source": "BoxPrint3D/src/pallets/Pallet.js",
+    "sha256": "173556fdafce065e1a3ff8c25cdd44c099b538c1c1476e7186783c43967f2e97",
+    "usage": "BoxPrint cell sequencing, rigid release and table. Layout transforms, packed custom formats and 12-position variant adapted."
+  },
+  {
+    "source": "BoxPrint3D/src/palletizer/RollerGripper.js",
+    "sha256": "6eccd26fb30af3e1e38e09a3b4e80a09e9a3f7e62d2f0ed62851793a4f0a952d",
+    "usage": "BoxPrint cell sequencing, rigid release and table. Layout transforms, packed custom formats and 12-position variant adapted."
+  },
+  {
+    "source": "BoxPrint3D/src/conveyors/LayerFormingTable.js",
+    "sha256": "872427e316fcb67affede4e0e34b9922817b241f59ebd61014e9cefb2ff86326",
+    "usage": "BoxPrint cell sequencing, rigid release and table. Layout transforms, packed custom formats and 12-position variant adapted."
+  },
+  {
+    "source": "BoxPrint3D/src/config/boxprintLayout.js",
+    "sha256": "68c4964897021e87bb7ef1e0ab0258719d9070af802f63d97eaaf9d6c5cd7c41",
+    "usage": "BoxPrint cell sequencing, rigid release and table. Layout transforms, packed custom formats and 12-position variant adapted."
+  },
+  {
+    "source": "BoxPrint3D/imagens/TEK.png",
+    "sha256": "26987b6baad9b36cd4f64f824275dac0a8c490e45ec5b7c26283e4cc0059e757"
+  },
+  {
+    "source": "Linha3D-Batatas/src/environment/Mezzanine.js",
+    "sha256": "e2eb1133520507766c12132fe960a3c85280d0e3520a60aa31712e29f3e9ab03"
+  },
+  {
+    "source": "Linha3D-Batatas/src/machines/ElectricalPanel.js",
+    "sha256": "fe4733ab0ad9affdbefcf87729479027e69e52929301d4d9edb5a20a83e3244a"
+  },
+  {
+    "source": "Linha3D-Batatas/src/machines/HMI.js",
+    "sha256": "18704f867c676565b51f7ce56c9cdc54e614232ef6c7a619981b97e67ffdc935"
+  },
+  {
+    "source": "Linha3D-Batatas/src/safety/SignalTower.js",
+    "sha256": "28a223d935e8a4ffac838c03bf55bf57d42fbdd60d89860fc58e28a72be6ae15"
+  },
+  {
+    "source": "Linha3D-Batatas/src/safety/EmergencyStop.js",
+    "sha256": "6f6e3b81d3cbf6f06e9d739451708d97a08d33cff3a148c51b109393519d4e40"
+  },
+  {
+    "source": "Linha3D-Batatas/imagens/teknike-logo-atualizada.png",
+    "sha256": "9b6d898191332be549ce9088e2d05892d6aa27007499f5692e9a0fd31a217153"
+  },
+  {
+    "source": "Miudos3D/src/miudos/forklift/Forklift.js (árvore de trabalho, não commitado, 2026-12-11)",
+    "sha256": "dccdb99dad0fc5951f9c806ffe703119c3552249dbc8ed8cba07f080a5d56e1c"
+  },
+  {
+    "source": "Miudos3D/src/miudos/forklift/KukaForklift.js (árvore de trabalho, não commitado, 2026-12-11)",
+    "sha256": "245de9239dc95ae746e38575ac870822bee072349c423549daf66db6b3dba4e4"
+  },
+  {
+    "source": "esteiras-3d skill kit/LineEquipment.js (pop-up 90° e shoe sorter, 2026-12-10)",
+    "sha256": "7ee0e0c0e87f97900b8ca75f221e84db4183437d156d61650bcfa494baf29a2b"
+  },
+  {
+    "source": "Downloads/KUKA-ThreeJS/modelo.js (KUKA KMF 1500, versão de 2026-12-14 10:58)",
+    "sha256": "2bd206b7a3650840ddb908e529891196424c362338180bef43624b356a7ce0e7"
+  },
+  {
+    "source": "Downloads/EsteiraPaletes-ThreeJS/EsteiraPaletes.js (transportador de paletes de três correntes, 2026-12-14 13:34)",
+    "sha256": "b9e54ca62e5c0a9bde05508fd41a7bc7572d808c06ffcdf31e3991f0f8a71f8d"
+  }
+]

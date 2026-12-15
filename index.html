@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <!-- aberto pela tela de início (celular/iPhone): tela cheia, sem barras do navegador -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Minuano" />
+    <meta name="theme-color" content="#fbfbfa" />
+    <link rel="icon" type="image/png" href="/brand/teknike-simbolo.png" />
+    <link rel="stylesheet" href="/fonts/archivo.css" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <title>Minuano · Teknike</title>
+    <meta name="description" content="Minuano · Fábrica Virtual Teknike" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="loading" role="status" aria-live="polite">
+      <main class="ld-main">
+        <div class="ld-mark" id="ld-mark" aria-label="Teknike">
+          <img class="ld-ghost" src="/brand/teknike-simbolo.png" alt="" />
+          <img class="ld-icon" src="/brand/teknike-simbolo.png" alt="Teknike" />
+        </div>
+        <div class="ld-bar"><span id="ld-fill"></span></div>
+        <span class="ld-pct" id="ld-pct">0%</span>
+        <span id="loading-step" class="ld-step"></span>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

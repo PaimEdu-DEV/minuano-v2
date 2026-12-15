@@ -1,0 +1,501 @@
+{
+  "seconds": 20,
+  "overlaps": 0,
+  "checkpoints": [
+    {
+      "t": 0,
+      "shipped": 0,
+      "layers": [
+        0,
+        0
+      ]
+    }
+  ],
+  "doorStops": true,
+  "studioFixed": true,
+  "mobile": false,
+  "teleport": [
+    {
+      "id": "TP-ENTRADA",
+      "valid": true
+    },
+    {
+      "id": "TP-C01",
+      "valid": true
+    },
+    {
+      "id": "TP-C02",
+      "valid": true
+    },
+    {
+      "id": "TP-SALA",
+      "valid": true
+    },
+    {
+      "id": "TP-DIST",
+      "valid": true
+    },
+    {
+      "id": "TP-DOCA",
+      "valid": true
+    },
+    {
+      "id": "TP-MAQUINAS",
+      "valid": true
+    },
+    {
+      "id": "TP-FINAL",
+      "valid": true
+    }
+  ],
+  "indexes": [
+    0,
+    0
+  ],
+  "snapshot": [
+    {
+      "id": "CELL01",
+      "carousel": {
+        "id": "C01",
+        "state": "RUNNING",
+        "occupied": 5,
+        "positions": [
+          {
+            "id": "C01-P01",
+            "carousel": "C01",
+            "index": 1,
+            "occupied": true,
+            "palletId": "PL-0007",
+            "state": "LOADING"
+          },
+          {
+            "id": "C01-P02",
+            "carousel": "C01",
+            "index": 2,
+            "occupied": false,
+            "palletId": null,
+            "state": "EMPTY"
+          },
+          {
+            "id": "C01-P03",
+            "carousel": "C01",
+            "index": 3,
+            "occupied": true,
+            "palletId": "PL-0011",
+            "state": "OCCUPIED"
+          },
+          {
+            "id": "C01-P04",
+            "carousel": "C01",
+            "index": 4,
+            "occupied": true,
+            "palletId": "PL-0010",
+            "state": "OCCUPIED"
+          },
+          {
+            "id": "C01-P05",
+            "carousel": "C01",
+            "index": 5,
+            "occupied": true,
+            "palletId": "PL-0009",
+            "state": "OCCUPIED"
+          },
+          {
+            "id": "C01-P06",
+            "carousel": "C01",
+            "index": 6,
+            "occupied": false,
+            "palletId": null,
+            "state": "EMPTY"
+          },
+          {
+            "id": "C01-P07",
+            "carousel": "C01",
+            "index": 7,
+            "occupied": false,
+            "palletId": null,
+            "state": "EMPTY"
+          },
+          {
+            "id": "C01-P08",
+            "carousel": "C01",
+            "index": 8,
+            "occupied": true,
+            "palletId": "PL-0008",
+            "state": "READY"
+          }
+        ]
+      },
+      "robot": {
+        "id": "R01",
+        "state": "IDLE",
+        "layers": 0,
+        "boxes": 0
+      },
+      "layerTable": {
+        "ready": false,
+        "boxes": 4,
+        "product": "SB 32",
+        "pattern": "4 + 3 — CRUZADO"
+      },
+      "palletsProduced": 0
+    },
+    {
+      "id": "CELL02",
+      "carousel": {
+        "id": "C02",
+        "state": "RUNNING",
+        "occupied": 5,
+        "positions": [
+          {
+            "id": "C02-P01",
+            "carousel": "C02",
+            "index": 1,
+            "occupied": true,
+            "palletId": "PL-0018",
+            "state": "LOADING"
+          },
+          {
+            "id": "C02-P02",
+            "carousel": "C02",
+            "index": 2,
+            "occupied": false,
+            "palletId": null,
+            "state": "EMPTY"
+          },
+          {
+            "id": "C02-P03",
+            "carousel": "C02",
+            "index": 3,
+            "occupied": true,
+            "palletId": "PL-0022",
+            "state": "OCCUPIED"
+          },
+          {
+            "id": "C02-P04",
+            "carousel": "C02",
+            "index": 4,
+            "occupied": true,
+            "palletId": "PL-0021",
+            "state": "OCCUPIED"
+          },
+          {
+            "id": "C02-P05",
+            "carousel": "C02",
+            "index": 5,
+            "occupied": true,
+            "palletId": "PL-0020",
+            "state": "OCCUPIED"
+          },
+          {
+            "id": "C02-P06",
+            "carousel": "C02",
+            "index": 6,
+            "occupied": false,
+            "palletId": null,
+            "state": "EMPTY"
+          },
+          {
+            "id": "C02-P07",
+            "carousel": "C02",
+            "index": 7,
+            "occupied": false,
+            "palletId": null,
+            "state": "EMPTY"
+          },
+          {
+            "id": "C02-P08",
+            "carousel": "C02",
+            "index": 8,
+            "occupied": true,
+            "palletId": "PL-0019",
+            "state": "READY"
+          }
+        ]
+      },
+      "robot": {
+        "id": "R02",
+        "state": "IDLE",
+        "layers": 0,
+        "boxes": 0
+      },
+      "layerTable": {
+        "ready": false,
+        "boxes": 4,
+        "product": "SB 35",
+        "pattern": "3 + 2 — CRUZADO"
+      },
+      "palletsProduced": 0
+    }
+  ],
+  "shipped": 0,
+  "recirculated": 0,
+  "lines": [
+    {
+      "id": "ALIM",
+      "n": 5,
+      "in": 5,
+      "out": 0,
+      "front": 11.233333333333297,
+      "len": 35.90619449019234
+    },
+    {
+      "id": "L1",
+      "n": 0,
+      "in": 0,
+      "out": 0,
+      "len": 71.04867109365439
+    },
+    {
+      "id": "L1-N",
+      "n": 0,
+      "in": 0,
+      "out": 0,
+      "len": 12.9
+    },
+    {
+      "id": "MESA",
+      "n": 0,
+      "in": 0,
+      "out": 0,
+      "len": 2.5
+    },
+    {
+      "id": "F2",
+      "n": 0,
+      "in": 0,
+      "out": 0,
+      "len": 5.748097245096172
+    },
+    {
+      "id": "F3",
+      "n": 0,
+      "in": 0,
+      "out": 0,
+      "len": 3.671091242852536
+    },
+    {
+      "id": "M2-OUT",
+      "n": 0,
+      "in": 0,
+      "out": 0,
+      "len": 28.79619449019234
+    },
+    {
+      "id": "M3-OUT",
+      "n": 0,
+      "in": 0,
+      "out": 0,
+      "len": 28.676756465238622
+    },
+    {
+      "id": "DIST-1",
+      "n": 0,
+      "in": 0,
+      "out": 0,
+      "len": 3.83
+    },
+    {
+      "id": "DIST-2",
+      "n": 0,
+      "in": 0,
+      "out": 0,
+      "len": 3.83
+    },
+    {
+      "id": "DIST-3",
+      "n": 0,
+      "in": 0,
+      "out": 0,
+      "len": 3.83
+    },
+    {
+      "id": "DIST-4",
+      "n": 0,
+      "in": 0,
+      "out": 0,
+      "len": 3.83
+    },
+    {
+      "id": "DIST-5",
+      "n": 0,
+      "in": 0,
+      "out": 0,
+      "len": 3.83
+    },
+    {
+      "id": "DIST-6",
+      "n": 0,
+      "in": 0,
+      "out": 0,
+      "len": 3.83
+    },
+    {
+      "id": "DIST-7",
+      "n": 0,
+      "in": 0,
+      "out": 0,
+      "len": 3.83
+    },
+    {
+      "id": "DIST-8",
+      "n": 0,
+      "in": 0,
+      "out": 0,
+      "len": 3.83
+    },
+    {
+      "id": "DIST-9",
+      "n": 0,
+      "in": 0,
+      "out": 0,
+      "len": 3.83
+    },
+    {
+      "id": "SPINE",
+      "n": 0,
+      "in": 0,
+      "out": 0,
+      "len": 20.536194490192344
+    },
+    {
+      "id": "RECIRC",
+      "n": 0,
+      "in": 0,
+      "out": 0,
+      "len": 15.58619449019234
+    },
+    {
+      "id": "AUX",
+      "n": 0,
+      "in": 0,
+      "out": 0,
+      "len": 5.528097245096173
+    },
+    {
+      "id": "M2-PASS",
+      "n": 0,
+      "in": 0,
+      "out": 0,
+      "len": 5.9
+    },
+    {
+      "id": "M3-PASS",
+      "n": 0,
+      "in": 0,
+      "out": 0,
+      "len": 5.9
+    },
+    {
+      "id": "C01-FEED",
+      "n": 0,
+      "in": 1,
+      "out": 1,
+      "len": 1.38
+    },
+    {
+      "id": "C02-FEED",
+      "n": 0,
+      "in": 1,
+      "out": 1,
+      "len": 1.6207714212682798
+    },
+    {
+      "id": "GF-PASS",
+      "n": 0,
+      "in": 0,
+      "out": 0,
+      "len": 2.780000000000001
+    },
+    {
+      "id": "GF-M2",
+      "n": 0,
+      "in": 0,
+      "out": 0,
+      "len": 1.7812388980384712
+    },
+    {
+      "id": "GF-M3",
+      "n": 0,
+      "in": 0,
+      "out": 0,
+      "len": 0.07000000000000028
+    },
+    {
+      "id": "GF-RETURN",
+      "n": 0,
+      "in": 0,
+      "out": 0,
+      "len": 0.75
+    }
+  ],
+  "robot": [
+    {
+      "reach": 3.161522105261854,
+      "tcp": [
+        0.19939705885465098,
+        4.139165381670614,
+        9.552106796697844
+      ],
+      "table": [
+        0,
+        1.104,
+        9.600000000000001
+      ],
+      "phase": "IDLE"
+    },
+    {
+      "reach": 3.161522105261854,
+      "tcp": [
+        0.31304630782043724,
+        4.055592576778997,
+        15.16628620030106
+      ],
+      "table": [
+        0,
+        1.129,
+        15.049999999999999
+      ],
+      "phase": "IDLE"
+    }
+  ],
+  "locks": [],
+  "ik": [
+    {
+      "id": "CELL01",
+      "error": 0.000022406955394915774
+    },
+    {
+      "id": "CELL02",
+      "error": 0.000022406955394666705
+    }
+  ],
+  "title": "Vibra Foods — Sete Lagoas",
+  "menu": "Vibra Foods — Sete Lagoas",
+  "validation": {
+    "carousels": 2,
+    "positions": [
+      8,
+      8
+    ],
+    "total": 16,
+    "ids": [
+      "C01-P01",
+      "C01-P02",
+      "C01-P03",
+      "C01-P04",
+      "C01-P05",
+      "C01-P06",
+      "C01-P07",
+      "C01-P08",
+      "C02-P01",
+      "C02-P02",
+      "C02-P03",
+      "C02-P04",
+      "C02-P05",
+      "C02-P06",
+      "C02-P07",
+      "C02-P08"
+    ]
+  }
+}

@@ -1,0 +1,2220 @@
+{
+  "transfers": [
+    {
+      "from": "ALIM-A",
+      "to": "ALIM",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM",
+      "to": "L1",
+      "distance": 1.6011864169946886e-15,
+      "height": 0
+    },
+    {
+      "from": "ALIM-A",
+      "to": "ALIM",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM",
+      "to": "L1",
+      "distance": 1.6011864169946886e-15,
+      "height": 0
+    },
+    {
+      "from": "L1",
+      "to": "MESA",
+      "distance": 0.004999999999996341,
+      "height": 0
+    },
+    {
+      "from": "MESA",
+      "to": "F2",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "F2",
+      "to": "M2-PASS",
+      "distance": 9.155133597044475e-16,
+      "height": 1.1102230246251565e-16
+    },
+    {
+      "from": "M2-PASS",
+      "to": "M2-OUT",
+      "distance": 4.965068306494546e-16,
+      "height": 0
+    },
+    {
+      "from": "M2-OUT",
+      "to": "GF-M2",
+      "distance": 5.0242958677880805e-15,
+      "height": 0
+    },
+    {
+      "from": "GF-M2",
+      "to": "GF-PASS",
+      "distance": 0.004999999999999005,
+      "height": 0
+    },
+    {
+      "from": "GF-PASS",
+      "to": "GF-DISPATCH",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM-A",
+      "to": "ALIM",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM",
+      "to": "L1",
+      "distance": 1.6011864169946886e-15,
+      "height": 0
+    },
+    {
+      "from": "L1",
+      "to": "F3",
+      "distance": 9.565974336450908e-15,
+      "height": 0
+    },
+    {
+      "from": "F3",
+      "to": "M3-PASS",
+      "distance": 1.9860273225978185e-15,
+      "height": 0
+    },
+    {
+      "from": "M3-PASS",
+      "to": "M3-OUT",
+      "distance": 2.220446049250313e-16,
+      "height": 0
+    },
+    {
+      "from": "M3-OUT",
+      "to": "GF-M3",
+      "distance": 4.440892098500626e-15,
+      "height": 0
+    },
+    {
+      "from": "GF-M3",
+      "to": "GF-DISPATCH",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM-A",
+      "to": "ALIM",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM",
+      "to": "L1",
+      "distance": 1.6011864169946886e-15,
+      "height": 0
+    },
+    {
+      "from": "L1",
+      "to": "L1-N",
+      "distance": 9.565974336450908e-15,
+      "height": 0
+    },
+    {
+      "from": "L1-N",
+      "to": "DIST-2",
+      "distance": 0.006000000000089045,
+      "height": 0
+    },
+    {
+      "from": "DIST-2",
+      "to": "SPINE",
+      "distance": 0.006000000000064176,
+      "height": 0
+    },
+    {
+      "from": "SPINE",
+      "to": "GF-PASS",
+      "distance": 1.7763568394002505e-15,
+      "height": 0
+    },
+    {
+      "from": "GF-PASS",
+      "to": "GF-DISPATCH",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM-A",
+      "to": "ALIM",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM",
+      "to": "L1",
+      "distance": 1.6011864169946886e-15,
+      "height": 0
+    },
+    {
+      "from": "ALIM-A",
+      "to": "ALIM",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM",
+      "to": "L1",
+      "distance": 1.6011864169946886e-15,
+      "height": 0
+    },
+    {
+      "from": "L1",
+      "to": "MESA",
+      "distance": 0.004999999999996341,
+      "height": 0
+    },
+    {
+      "from": "MESA",
+      "to": "F2",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "F2",
+      "to": "M2-PASS",
+      "distance": 9.155133597044475e-16,
+      "height": 1.1102230246251565e-16
+    },
+    {
+      "from": "M2-PASS",
+      "to": "M2-OUT",
+      "distance": 4.965068306494546e-16,
+      "height": 0
+    },
+    {
+      "from": "M2-OUT",
+      "to": "GF-M2",
+      "distance": 5.0242958677880805e-15,
+      "height": 0
+    },
+    {
+      "from": "GF-M2",
+      "to": "GF-PASS",
+      "distance": 0.004999999999999005,
+      "height": 0
+    },
+    {
+      "from": "GF-PASS",
+      "to": "GF-RETURN",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "GF-RETURN",
+      "to": "RECIRC",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "RECIRC",
+      "to": "SPINE",
+      "distance": 4.440892098500626e-16,
+      "height": 0
+    },
+    {
+      "from": "SPINE",
+      "to": "GF-PASS",
+      "distance": 1.7763568394002505e-15,
+      "height": 0
+    },
+    {
+      "from": "GF-PASS",
+      "to": "GF-DISPATCH",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM-A",
+      "to": "ALIM",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM",
+      "to": "L1",
+      "distance": 1.6011864169946886e-15,
+      "height": 0
+    },
+    {
+      "from": "L1",
+      "to": "L1-N",
+      "distance": 9.565974336450908e-15,
+      "height": 0
+    },
+    {
+      "from": "L1-N",
+      "to": "DIST-3",
+      "distance": 0.010000000000072617,
+      "height": 0
+    },
+    {
+      "from": "DIST-3",
+      "to": "SPINE",
+      "distance": 0.010000000000047748,
+      "height": 0
+    },
+    {
+      "from": "SPINE",
+      "to": "GF-PASS",
+      "distance": 1.7763568394002505e-15,
+      "height": 0
+    },
+    {
+      "from": "GF-PASS",
+      "to": "GF-DISPATCH",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM-A",
+      "to": "ALIM",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM",
+      "to": "L1",
+      "distance": 1.6011864169946886e-15,
+      "height": 0
+    },
+    {
+      "from": "L1",
+      "to": "MESA",
+      "distance": 0.004999999999996341,
+      "height": 0
+    },
+    {
+      "from": "MESA",
+      "to": "F2",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "F2",
+      "to": "M2-PASS",
+      "distance": 9.155133597044475e-16,
+      "height": 1.1102230246251565e-16
+    },
+    {
+      "from": "M2-PASS",
+      "to": "M2-OUT",
+      "distance": 4.965068306494546e-16,
+      "height": 0
+    },
+    {
+      "from": "M2-OUT",
+      "to": "GF-M2",
+      "distance": 5.0242958677880805e-15,
+      "height": 0
+    },
+    {
+      "from": "GF-M2",
+      "to": "GF-PASS",
+      "distance": 0.004999999999999005,
+      "height": 0
+    },
+    {
+      "from": "GF-PASS",
+      "to": "GF-DISPATCH",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM-A",
+      "to": "ALIM",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM",
+      "to": "L1",
+      "distance": 1.6011864169946886e-15,
+      "height": 0
+    },
+    {
+      "from": "ALIM-A",
+      "to": "ALIM",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM",
+      "to": "L1",
+      "distance": 1.6011864169946886e-15,
+      "height": 0
+    },
+    {
+      "from": "L1",
+      "to": "L1-N",
+      "distance": 9.565974336450908e-15,
+      "height": 0
+    },
+    {
+      "from": "L1-N",
+      "to": "DIST-4",
+      "distance": 0.010999999999945942,
+      "height": 0
+    },
+    {
+      "from": "DIST-4",
+      "to": "SPINE",
+      "distance": 0.010999999999970811,
+      "height": 0
+    },
+    {
+      "from": "SPINE",
+      "to": "GF-PASS",
+      "distance": 1.7763568394002505e-15,
+      "height": 0
+    },
+    {
+      "from": "GF-PASS",
+      "to": "GF-DISPATCH",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM-A",
+      "to": "ALIM",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM",
+      "to": "L1",
+      "distance": 1.6011864169946886e-15,
+      "height": 0
+    },
+    {
+      "from": "L1",
+      "to": "F3",
+      "distance": 9.565974336450908e-15,
+      "height": 0
+    },
+    {
+      "from": "F3",
+      "to": "M3-PASS",
+      "distance": 1.9860273225978185e-15,
+      "height": 0
+    },
+    {
+      "from": "M3-PASS",
+      "to": "M3-OUT",
+      "distance": 2.220446049250313e-16,
+      "height": 0
+    },
+    {
+      "from": "M3-OUT",
+      "to": "GF-M3",
+      "distance": 4.440892098500626e-15,
+      "height": 0
+    },
+    {
+      "from": "GF-M3",
+      "to": "GF-RETURN",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "GF-RETURN",
+      "to": "RECIRC",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "RECIRC",
+      "to": "SPINE",
+      "distance": 4.440892098500626e-16,
+      "height": 0
+    },
+    {
+      "from": "SPINE",
+      "to": "GF-PASS",
+      "distance": 1.7763568394002505e-15,
+      "height": 0
+    },
+    {
+      "from": "GF-PASS",
+      "to": "GF-DISPATCH",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM-A",
+      "to": "ALIM",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM",
+      "to": "L1",
+      "distance": 1.6011864169946886e-15,
+      "height": 0
+    },
+    {
+      "from": "L1",
+      "to": "MESA",
+      "distance": 0.004999999999996341,
+      "height": 0
+    },
+    {
+      "from": "MESA",
+      "to": "F2",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "F2",
+      "to": "M2-PASS",
+      "distance": 9.155133597044475e-16,
+      "height": 1.1102230246251565e-16
+    },
+    {
+      "from": "M2-PASS",
+      "to": "M2-OUT",
+      "distance": 4.965068306494546e-16,
+      "height": 0
+    },
+    {
+      "from": "M2-OUT",
+      "to": "GF-M2",
+      "distance": 5.0242958677880805e-15,
+      "height": 0
+    },
+    {
+      "from": "GF-M2",
+      "to": "GF-PASS",
+      "distance": 0.004999999999999005,
+      "height": 0
+    },
+    {
+      "from": "GF-PASS",
+      "to": "GF-DISPATCH",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM-A",
+      "to": "ALIM",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM",
+      "to": "L1",
+      "distance": 1.6011864169946886e-15,
+      "height": 0
+    },
+    {
+      "from": "ALIM-A",
+      "to": "ALIM",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM",
+      "to": "L1",
+      "distance": 1.6011864169946886e-15,
+      "height": 0
+    },
+    {
+      "from": "L1",
+      "to": "MESA",
+      "distance": 0.004999999999996341,
+      "height": 0
+    },
+    {
+      "from": "MESA",
+      "to": "F2",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "F2",
+      "to": "M2-PASS",
+      "distance": 9.155133597044475e-16,
+      "height": 1.1102230246251565e-16
+    },
+    {
+      "from": "M2-PASS",
+      "to": "M2-OUT",
+      "distance": 4.965068306494546e-16,
+      "height": 0
+    },
+    {
+      "from": "M2-OUT",
+      "to": "GF-M2",
+      "distance": 5.0242958677880805e-15,
+      "height": 0
+    },
+    {
+      "from": "GF-M2",
+      "to": "GF-PASS",
+      "distance": 0.004999999999999005,
+      "height": 0
+    },
+    {
+      "from": "GF-PASS",
+      "to": "GF-DISPATCH",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM-A",
+      "to": "ALIM",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM",
+      "to": "L1",
+      "distance": 1.6011864169946886e-15,
+      "height": 0
+    },
+    {
+      "from": "L1",
+      "to": "F3",
+      "distance": 9.565974336450908e-15,
+      "height": 0
+    },
+    {
+      "from": "F3",
+      "to": "M3-PASS",
+      "distance": 1.9860273225978185e-15,
+      "height": 0
+    },
+    {
+      "from": "M3-PASS",
+      "to": "M3-OUT",
+      "distance": 2.220446049250313e-16,
+      "height": 0
+    },
+    {
+      "from": "M3-OUT",
+      "to": "GF-M3",
+      "distance": 4.440892098500626e-15,
+      "height": 0
+    },
+    {
+      "from": "GF-M3",
+      "to": "GF-DISPATCH",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM-A",
+      "to": "ALIM",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM",
+      "to": "L1",
+      "distance": 1.6011864169946886e-15,
+      "height": 0
+    },
+    {
+      "from": "L1",
+      "to": "L1-N",
+      "distance": 9.565974336450908e-15,
+      "height": 0
+    },
+    {
+      "from": "L1-N",
+      "to": "DIST-6",
+      "distance": 0.0029999999999787974,
+      "height": 0
+    },
+    {
+      "from": "DIST-6",
+      "to": "SPINE",
+      "distance": 0.0030000000000036664,
+      "height": 0
+    },
+    {
+      "from": "SPINE",
+      "to": "GF-PASS",
+      "distance": 1.7763568394002505e-15,
+      "height": 0
+    },
+    {
+      "from": "GF-PASS",
+      "to": "GF-RETURN",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "GF-RETURN",
+      "to": "RECIRC",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "RECIRC",
+      "to": "SPINE",
+      "distance": 4.440892098500626e-16,
+      "height": 0
+    },
+    {
+      "from": "SPINE",
+      "to": "GF-PASS",
+      "distance": 1.7763568394002505e-15,
+      "height": 0
+    },
+    {
+      "from": "GF-PASS",
+      "to": "GF-DISPATCH",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM-A",
+      "to": "ALIM",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM",
+      "to": "L1",
+      "distance": 1.6011864169946886e-15,
+      "height": 0
+    },
+    {
+      "from": "ALIM-A",
+      "to": "ALIM",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM",
+      "to": "L1",
+      "distance": 1.6011864169946886e-15,
+      "height": 0
+    },
+    {
+      "from": "L1",
+      "to": "MESA",
+      "distance": 0.004999999999996341,
+      "height": 0
+    },
+    {
+      "from": "MESA",
+      "to": "F2",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "F2",
+      "to": "M2-PASS",
+      "distance": 9.155133597044475e-16,
+      "height": 1.1102230246251565e-16
+    },
+    {
+      "from": "M2-PASS",
+      "to": "M2-OUT",
+      "distance": 4.965068306494546e-16,
+      "height": 0
+    },
+    {
+      "from": "M2-OUT",
+      "to": "GF-M2",
+      "distance": 5.0242958677880805e-15,
+      "height": 0
+    },
+    {
+      "from": "GF-M2",
+      "to": "GF-PASS",
+      "distance": 0.004999999999999005,
+      "height": 0
+    },
+    {
+      "from": "GF-PASS",
+      "to": "GF-DISPATCH",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM-A",
+      "to": "ALIM",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM",
+      "to": "L1",
+      "distance": 1.6011864169946886e-15,
+      "height": 0
+    },
+    {
+      "from": "L1",
+      "to": "L1-N",
+      "distance": 9.565974336450908e-15,
+      "height": 0
+    },
+    {
+      "from": "L1-N",
+      "to": "DIST-7",
+      "distance": 0.0010000000000047748,
+      "height": 0
+    },
+    {
+      "from": "DIST-7",
+      "to": "SPINE",
+      "distance": 0.0009999999999941167,
+      "height": 0
+    },
+    {
+      "from": "SPINE",
+      "to": "GF-PASS",
+      "distance": 1.7763568394002505e-15,
+      "height": 0
+    },
+    {
+      "from": "GF-PASS",
+      "to": "GF-DISPATCH",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM-A",
+      "to": "ALIM",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM",
+      "to": "L1",
+      "distance": 1.6011864169946886e-15,
+      "height": 0
+    },
+    {
+      "from": "L1",
+      "to": "MESA",
+      "distance": 0.004999999999996341,
+      "height": 0
+    },
+    {
+      "from": "MESA",
+      "to": "F2",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "F2",
+      "to": "M2-PASS",
+      "distance": 9.155133597044475e-16,
+      "height": 1.1102230246251565e-16
+    },
+    {
+      "from": "M2-PASS",
+      "to": "M2-OUT",
+      "distance": 4.965068306494546e-16,
+      "height": 0
+    },
+    {
+      "from": "M2-OUT",
+      "to": "GF-M2",
+      "distance": 5.0242958677880805e-15,
+      "height": 0
+    },
+    {
+      "from": "GF-M2",
+      "to": "GF-PASS",
+      "distance": 0.004999999999999005,
+      "height": 0
+    },
+    {
+      "from": "GF-PASS",
+      "to": "GF-DISPATCH",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM-A",
+      "to": "ALIM",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM",
+      "to": "L1",
+      "distance": 1.6011864169946886e-15,
+      "height": 0
+    },
+    {
+      "from": "ALIM-A",
+      "to": "ALIM",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM",
+      "to": "L1",
+      "distance": 1.6011864169946886e-15,
+      "height": 0
+    },
+    {
+      "from": "L1",
+      "to": "L1-N",
+      "distance": 9.565974336450908e-15,
+      "height": 0
+    },
+    {
+      "from": "L1-N",
+      "to": "DIST-8",
+      "distance": 0.0049999999999919,
+      "height": 0
+    },
+    {
+      "from": "DIST-8",
+      "to": "SPINE",
+      "distance": 0.004999999999999005,
+      "height": 0
+    },
+    {
+      "from": "SPINE",
+      "to": "GF-PASS",
+      "distance": 1.7763568394002505e-15,
+      "height": 0
+    },
+    {
+      "from": "GF-PASS",
+      "to": "GF-DISPATCH",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM-A",
+      "to": "ALIM",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM",
+      "to": "L1",
+      "distance": 1.6011864169946886e-15,
+      "height": 0
+    },
+    {
+      "from": "L1",
+      "to": "F3",
+      "distance": 9.565974336450908e-15,
+      "height": 0
+    },
+    {
+      "from": "F3",
+      "to": "M3-PASS",
+      "distance": 1.9860273225978185e-15,
+      "height": 0
+    },
+    {
+      "from": "M3-PASS",
+      "to": "M3-OUT",
+      "distance": 2.220446049250313e-16,
+      "height": 0
+    },
+    {
+      "from": "M3-OUT",
+      "to": "GF-M3",
+      "distance": 4.440892098500626e-15,
+      "height": 0
+    },
+    {
+      "from": "GF-M3",
+      "to": "GF-DISPATCH",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM-A",
+      "to": "ALIM",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM",
+      "to": "L1",
+      "distance": 1.6011864169946886e-15,
+      "height": 0
+    },
+    {
+      "from": "L1",
+      "to": "MESA",
+      "distance": 0.004999999999996341,
+      "height": 0
+    },
+    {
+      "from": "MESA",
+      "to": "F2",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "F2",
+      "to": "M2-PASS",
+      "distance": 9.155133597044475e-16,
+      "height": 1.1102230246251565e-16
+    },
+    {
+      "from": "M2-PASS",
+      "to": "M2-OUT",
+      "distance": 4.965068306494546e-16,
+      "height": 0
+    },
+    {
+      "from": "M2-OUT",
+      "to": "GF-M2",
+      "distance": 5.0242958677880805e-15,
+      "height": 0
+    },
+    {
+      "from": "GF-M2",
+      "to": "GF-PASS",
+      "distance": 0.004999999999999005,
+      "height": 0
+    },
+    {
+      "from": "GF-PASS",
+      "to": "GF-DISPATCH",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM-A",
+      "to": "ALIM",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM",
+      "to": "L1",
+      "distance": 1.6011864169946886e-15,
+      "height": 0
+    },
+    {
+      "from": "ALIM-A",
+      "to": "ALIM",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM",
+      "to": "L1",
+      "distance": 1.6011864169946886e-15,
+      "height": 0
+    },
+    {
+      "from": "L1",
+      "to": "MESA",
+      "distance": 0.004999999999996341,
+      "height": 0
+    },
+    {
+      "from": "MESA",
+      "to": "F2",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "F2",
+      "to": "M2-PASS",
+      "distance": 9.155133597044475e-16,
+      "height": 1.1102230246251565e-16
+    },
+    {
+      "from": "M2-PASS",
+      "to": "M2-OUT",
+      "distance": 4.965068306494546e-16,
+      "height": 0
+    },
+    {
+      "from": "M2-OUT",
+      "to": "GF-M2",
+      "distance": 5.0242958677880805e-15,
+      "height": 0
+    },
+    {
+      "from": "GF-M2",
+      "to": "GF-PASS",
+      "distance": 0.004999999999999005,
+      "height": 0
+    },
+    {
+      "from": "GF-PASS",
+      "to": "GF-RETURN",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "GF-RETURN",
+      "to": "RECIRC",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "RECIRC",
+      "to": "SPINE",
+      "distance": 4.440892098500626e-16,
+      "height": 0
+    },
+    {
+      "from": "SPINE",
+      "to": "GF-PASS",
+      "distance": 1.7763568394002505e-15,
+      "height": 0
+    },
+    {
+      "from": "GF-PASS",
+      "to": "GF-DISPATCH",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM-A",
+      "to": "ALIM",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM",
+      "to": "L1",
+      "distance": 1.6011864169946886e-15,
+      "height": 0
+    },
+    {
+      "from": "L1",
+      "to": "F3",
+      "distance": 9.565974336450908e-15,
+      "height": 0
+    },
+    {
+      "from": "F3",
+      "to": "M3-PASS",
+      "distance": 1.9860273225978185e-15,
+      "height": 0
+    },
+    {
+      "from": "M3-PASS",
+      "to": "M3-OUT",
+      "distance": 2.220446049250313e-16,
+      "height": 0
+    },
+    {
+      "from": "M3-OUT",
+      "to": "GF-M3",
+      "distance": 4.440892098500626e-15,
+      "height": 0
+    },
+    {
+      "from": "GF-M3",
+      "to": "GF-DISPATCH",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM-A",
+      "to": "ALIM",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM",
+      "to": "L1",
+      "distance": 1.6011864169946886e-15,
+      "height": 0
+    },
+    {
+      "from": "L1",
+      "to": "L1-N",
+      "distance": 9.565974336450908e-15,
+      "height": 0
+    },
+    {
+      "from": "L1-N",
+      "to": "DIST-1",
+      "distance": 0.0020000000001090257,
+      "height": 0
+    },
+    {
+      "from": "DIST-1",
+      "to": "SPINE",
+      "distance": 0.0020000000000841567,
+      "height": 0
+    },
+    {
+      "from": "SPINE",
+      "to": "GF-PASS",
+      "distance": 1.7763568394002505e-15,
+      "height": 0
+    },
+    {
+      "from": "GF-PASS",
+      "to": "GF-DISPATCH",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM-A",
+      "to": "ALIM",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM",
+      "to": "L1",
+      "distance": 1.6011864169946886e-15,
+      "height": 0
+    },
+    {
+      "from": "ALIM-A",
+      "to": "ALIM",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM",
+      "to": "L1",
+      "distance": 1.6011864169946886e-15,
+      "height": 0
+    },
+    {
+      "from": "L1",
+      "to": "MESA",
+      "distance": 0.004999999999996341,
+      "height": 0
+    },
+    {
+      "from": "MESA",
+      "to": "F2",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "F2",
+      "to": "M2-PASS",
+      "distance": 9.155133597044475e-16,
+      "height": 1.1102230246251565e-16
+    },
+    {
+      "from": "M2-PASS",
+      "to": "M2-OUT",
+      "distance": 4.965068306494546e-16,
+      "height": 0
+    },
+    {
+      "from": "M2-OUT",
+      "to": "GF-M2",
+      "distance": 5.0242958677880805e-15,
+      "height": 0
+    },
+    {
+      "from": "GF-M2",
+      "to": "GF-PASS",
+      "distance": 0.004999999999999005,
+      "height": 0
+    },
+    {
+      "from": "GF-PASS",
+      "to": "GF-DISPATCH",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM-A",
+      "to": "ALIM",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM",
+      "to": "L1",
+      "distance": 1.6011864169946886e-15,
+      "height": 0
+    },
+    {
+      "from": "L1",
+      "to": "L1-N",
+      "distance": 9.565974336450908e-15,
+      "height": 0
+    },
+    {
+      "from": "L1-N",
+      "to": "DIST-2",
+      "distance": 0.006000000000089045,
+      "height": 0
+    },
+    {
+      "from": "DIST-2",
+      "to": "SPINE",
+      "distance": 0.006000000000064176,
+      "height": 0
+    },
+    {
+      "from": "SPINE",
+      "to": "GF-PASS",
+      "distance": 1.7763568394002505e-15,
+      "height": 0
+    },
+    {
+      "from": "GF-PASS",
+      "to": "GF-RETURN",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "GF-RETURN",
+      "to": "RECIRC",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "RECIRC",
+      "to": "SPINE",
+      "distance": 4.440892098500626e-16,
+      "height": 0
+    },
+    {
+      "from": "SPINE",
+      "to": "GF-PASS",
+      "distance": 1.7763568394002505e-15,
+      "height": 0
+    },
+    {
+      "from": "GF-PASS",
+      "to": "GF-DISPATCH",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM-A",
+      "to": "ALIM",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM",
+      "to": "L1",
+      "distance": 1.6011864169946886e-15,
+      "height": 0
+    },
+    {
+      "from": "L1",
+      "to": "MESA",
+      "distance": 0.004999999999996341,
+      "height": 0
+    },
+    {
+      "from": "MESA",
+      "to": "F2",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "F2",
+      "to": "M2-PASS",
+      "distance": 9.155133597044475e-16,
+      "height": 1.1102230246251565e-16
+    },
+    {
+      "from": "M2-PASS",
+      "to": "M2-OUT",
+      "distance": 4.965068306494546e-16,
+      "height": 0
+    },
+    {
+      "from": "M2-OUT",
+      "to": "GF-M2",
+      "distance": 5.0242958677880805e-15,
+      "height": 0
+    },
+    {
+      "from": "GF-M2",
+      "to": "GF-PASS",
+      "distance": 0.004999999999999005,
+      "height": 0
+    },
+    {
+      "from": "GF-PASS",
+      "to": "GF-DISPATCH",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM-A",
+      "to": "ALIM",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM",
+      "to": "L1",
+      "distance": 1.6011864169946886e-15,
+      "height": 0
+    },
+    {
+      "from": "L1",
+      "to": "C01-FEED",
+      "distance": 0.007523396536553761,
+      "height": 0
+    },
+    {
+      "from": "ALIM-A",
+      "to": "ALIM",
+      "distance": 0,
+      "height": 0
+    },
+    {
+      "from": "ALIM",
+      "to": "L1",
+      "distance": 1.6011864169946886e-15,
+      "height": 0
+    },
+    {
+      "from": "L1",
+      "to": "C02-FEED",
+      "distance": 0.007523396536814886,
+      "height": 0
+    }
+  ],
+  "audit": {
+    "entities": 177,
+    "conflicts": [],
+    "connections": [
+      {
+        "a": "M1",
+        "b": "ALIM",
+        "reason": "transportador no túnel da máquina"
+      },
+      {
+        "a": "M2",
+        "b": "M2-PASS",
+        "reason": "transportador no túnel da máquina"
+      },
+      {
+        "a": "M3",
+        "b": "M3-PASS",
+        "reason": "transportador no túnel da máquina"
+      },
+      {
+        "a": "GF-01",
+        "b": "M2-OUT",
+        "reason": "transportador integrado à girafa"
+      },
+      {
+        "a": "GF-01",
+        "b": "M3-OUT",
+        "reason": "transportador integrado à girafa"
+      },
+      {
+        "a": "GF-01",
+        "b": "SPINE",
+        "reason": "transportador integrado à girafa"
+      },
+      {
+        "a": "GF-01",
+        "b": "GF-PASS",
+        "reason": "transportador integrado à girafa"
+      },
+      {
+        "a": "GF-01",
+        "b": "GF-M2",
+        "reason": "transportador integrado à girafa"
+      },
+      {
+        "a": "GF-01",
+        "b": "GF-M3",
+        "reason": "transportador integrado à girafa"
+      },
+      {
+        "a": "GF-01",
+        "b": "GF-RETURN",
+        "reason": "transportador integrado à girafa"
+      },
+      {
+        "a": "GF-01",
+        "b": "GF-DISPATCH",
+        "reason": "transportador integrado à girafa"
+      },
+      {
+        "a": "Wall-0",
+        "b": "Wall-1",
+        "reason": "joined building frame / wall"
+      },
+      {
+        "a": "Wall-0",
+        "b": "West-end",
+        "reason": "joined building frame / wall"
+      },
+      {
+        "a": "Wall-0",
+        "b": "RoofBay-0",
+        "reason": "joined building frame / wall"
+      },
+      {
+        "a": "Wall-1",
+        "b": "Wall-2",
+        "reason": "joined building frame / wall"
+      },
+      {
+        "a": "Wall-1",
+        "b": "RoofBay-0",
+        "reason": "joined building frame / wall"
+      },
+      {
+        "a": "Wall-2",
+        "b": "Wall-3",
+        "reason": "joined building frame / wall"
+      },
+      {
+        "a": "Wall-3",
+        "b": "Wall-4",
+        "reason": "joined building frame / wall"
+      },
+      {
+        "a": "Wall-3",
+        "b": "RoofBay-1",
+        "reason": "joined building frame / wall"
+      },
+      {
+        "a": "Wall-4",
+        "b": "West-0",
+        "reason": "joined building frame / wall"
+      },
+      {
+        "a": "Wall-4",
+        "b": "RoofBay-0",
+        "reason": "joined building frame / wall"
+      },
+      {
+        "a": "Wall-4",
+        "b": "RoofBay-1",
+        "reason": "joined building frame / wall"
+      },
+      {
+        "a": "West-0",
+        "b": "Dock-0-return",
+        "reason": "joined building frame / wall"
+      },
+      {
+        "a": "West-0",
+        "b": "Dock-0-door",
+        "reason": "joined building frame / wall"
+      },
+      {
+        "a": "West-0",
+        "b": "RoofBay-0",
+        "reason": "joined building frame / wall"
+      },
+      {
+        "a": "Dock-0-return",
+        "b": "Dock-0-door",
+        "reason": "joined building frame / wall"
+      },
+      {
+        "a": "Dock-0-door",
+        "b": "West-1",
+        "reason": "joined building frame / wall"
+      },
+      {
+        "a": "Dock-0-door",
+        "b": "RoofBay-0",
+        "reason": "joined building frame / wall"
+      },
+      {
+        "a": "West-1",
+        "b": "Dock-1-return",
+        "reason": "joined building frame / wall"
+      },
+      {
+        "a": "West-1",
+        "b": "Dock-1-door",
+        "reason": "joined building frame / wall"
+      },
+      {
+        "a": "Dock-1-return",
+        "b": "Dock-1-door",
+        "reason": "joined building frame / wall"
+      },
+      {
+        "a": "Dock-1-door",
+        "b": "West-2",
+        "reason": "joined building frame / wall"
+      },
+      {
+        "a": "Dock-1-door",
+        "b": "RoofBay-0",
+        "reason": "joined building frame / wall"
+      },
+      {
+        "a": "West-2",
+        "b": "Dock-2-return",
+        "reason": "joined building frame / wall"
+      },
+      {
+        "a": "West-2",
+        "b": "Dock-2-door",
+        "reason": "joined building frame / wall"
+      },
+      {
+        "a": "Dock-2-return",
+        "b": "Dock-2-door",
+        "reason": "joined building frame / wall"
+      },
+      {
+        "a": "Dock-2-door",
+        "b": "West-end",
+        "reason": "joined building frame / wall"
+      },
+      {
+        "a": "Dock-2-door",
+        "b": "RoofBay-0",
+        "reason": "joined building frame / wall"
+      },
+      {
+        "a": "West-end",
+        "b": "RoofBay-0",
+        "reason": "joined building frame / wall"
+      },
+      {
+        "a": "RoofBay-0",
+        "b": "RoofBay-1",
+        "reason": "joined building frame / wall"
+      },
+      {
+        "a": "Mezzanine",
+        "b": "L1-support-1",
+        "reason": "portal foot mounted on deck"
+      },
+      {
+        "a": "Mezzanine",
+        "b": "L1-support-2",
+        "reason": "portal foot mounted on deck"
+      },
+      {
+        "a": "ALIM",
+        "b": "L1",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "ALIM",
+        "b": "L1-N",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "ALIM",
+        "b": "SPINE",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "ALIM",
+        "b": "RECIRC",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "ALIM",
+        "b": "ALIM-A",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "ALIM",
+        "b": "ALIM-B",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "L1",
+        "b": "L1-N",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "L1",
+        "b": "MESA",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "L1",
+        "b": "F3",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "L1",
+        "b": "C01-FEED",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "L1",
+        "b": "C02-FEED",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "L1-N",
+        "b": "MESA",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "L1-N",
+        "b": "F3",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "L1-N",
+        "b": "DIST-1",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "L1-N",
+        "b": "DIST-2",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "L1-N",
+        "b": "DIST-3",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "L1-N",
+        "b": "DIST-4",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "L1-N",
+        "b": "DIST-5",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "L1-N",
+        "b": "DIST-6",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "L1-N",
+        "b": "DIST-7",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "L1-N",
+        "b": "DIST-8",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "L1-N",
+        "b": "DIST-9",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "MESA",
+        "b": "F2",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "MESA",
+        "b": "F3",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "F2",
+        "b": "M2-PASS",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "F3",
+        "b": "AUX",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "F3",
+        "b": "M3-PASS",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "M2-OUT",
+        "b": "M3-OUT",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "M2-OUT",
+        "b": "M2-PASS",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "M2-OUT",
+        "b": "GF-M2",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "M3-OUT",
+        "b": "M3-PASS",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "M3-OUT",
+        "b": "GF-PASS",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "M3-OUT",
+        "b": "GF-M3",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "M3-OUT",
+        "b": "GF-RETURN",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "M3-OUT",
+        "b": "GF-DISPATCH",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "DIST-1",
+        "b": "SPINE",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "DIST-2",
+        "b": "SPINE",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "DIST-3",
+        "b": "SPINE",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "DIST-4",
+        "b": "SPINE",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "DIST-5",
+        "b": "SPINE",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "DIST-6",
+        "b": "SPINE",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "DIST-7",
+        "b": "SPINE",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "DIST-8",
+        "b": "SPINE",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "DIST-9",
+        "b": "SPINE",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "SPINE",
+        "b": "RECIRC",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "SPINE",
+        "b": "GF-PASS",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "RECIRC",
+        "b": "GF-RETURN",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "RECIRC",
+        "b": "GF-DISPATCH",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "GF-PASS",
+        "b": "GF-M2",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "GF-PASS",
+        "b": "GF-M3",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "GF-PASS",
+        "b": "GF-RETURN",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "GF-PASS",
+        "b": "GF-DISPATCH",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "GF-M3",
+        "b": "GF-RETURN",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "GF-M3",
+        "b": "GF-DISPATCH",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "GF-RETURN",
+        "b": "GF-DISPATCH",
+        "reason": "mesa de transferência compartilhada"
+      },
+      {
+        "a": "CELL01-magazine",
+        "b": "TP01-IN",
+        "reason": "magazine sobre transportador de vazios"
+      },
+      {
+        "a": "CELL01-carousel",
+        "b": "TP01-IN",
+        "reason": "estação de transferência de paletes"
+      },
+      {
+        "a": "CELL02-magazine",
+        "b": "TP02-IN",
+        "reason": "magazine sobre transportador de vazios"
+      },
+      {
+        "a": "CELL02-carousel",
+        "b": "TP02-IN",
+        "reason": "estação de transferência de paletes"
+      }
+    ],
+    "overpasses": [
+      {
+        "a": "ALIM",
+        "b": "M2-OUT",
+        "clearance": 1.029,
+        "at": [
+          -0.695,
+          0.216
+        ]
+      },
+      {
+        "a": "ALIM",
+        "b": "M3-OUT",
+        "clearance": 0.638,
+        "at": [
+          -0.731,
+          -0.519
+        ]
+      },
+      {
+        "a": "ALIM",
+        "b": "RECIRC",
+        "clearance": 0.601,
+        "at": [
+          -1.139,
+          -11.74
+        ]
+      },
+      {
+        "a": "L1",
+        "b": "F3",
+        "clearance": 1.8,
+        "at": [
+          6.39,
+          -4.886
+        ]
+      },
+      {
+        "a": "M2-OUT",
+        "b": "GF-DISPATCH",
+        "clearance": 1.5,
+        "at": [
+          -5.15,
+          -18.325
+        ]
+      },
+      {
+        "a": "M3-OUT",
+        "b": "GF-DISPATCH",
+        "clearance": 1.241,
+        "at": [
+          -4.43,
+          -18.327
+        ]
+      },
+      {
+        "a": "RECIRC",
+        "b": "GF-DISPATCH",
+        "clearance": 0.852,
+        "at": [
+          -3.645,
+          -19.005
+        ]
+      }
+    ],
+    "tolerance": 0.008,
+    "minimumOverpassClearance": 0.6
+  },
+  "ik": [
+    {
+      "id": "CELL01",
+      "error": 0.00002240695539580449
+    },
+    {
+      "id": "CELL02",
+      "error": 0.00002240695539440285
+    }
+  ],
+  "profiles": [
+    {
+      "id": "ALIM",
+      "start": 3.3,
+      "end": 3.3,
+      "maxAngle": 28.088870254027114
+    },
+    {
+      "id": "L1",
+      "start": 3.3,
+      "end": 3.3,
+      "maxAngle": 28.212069836751198
+    },
+    {
+      "id": "L1-N",
+      "start": 3.3,
+      "end": 3.3,
+      "maxAngle": 0
+    },
+    {
+      "id": "MESA",
+      "start": 3.3,
+      "end": 3.3,
+      "maxAngle": 0
+    },
+    {
+      "id": "F2",
+      "start": 3.3,
+      "end": 0.8999999999999999,
+      "maxAngle": 27.70684362013008
+    },
+    {
+      "id": "F3",
+      "start": 3.3,
+      "end": 0.9,
+      "maxAngle": 28.88658176691066
+    },
+    {
+      "id": "M2-OUT",
+      "start": 0.9,
+      "end": 3.3,
+      "maxAngle": 25.641005824304965
+    },
+    {
+      "id": "M3-OUT",
+      "start": 0.9,
+      "end": 3.3,
+      "maxAngle": 25.64100582430497
+    },
+    {
+      "id": "DIST-1",
+      "start": 3.3,
+      "end": 3.3,
+      "maxAngle": 0
+    },
+    {
+      "id": "DIST-2",
+      "start": 3.3,
+      "end": 3.3,
+      "maxAngle": 0
+    },
+    {
+      "id": "DIST-3",
+      "start": 3.3,
+      "end": 3.3,
+      "maxAngle": 0
+    },
+    {
+      "id": "DIST-4",
+      "start": 3.3,
+      "end": 3.3,
+      "maxAngle": 0
+    },
+    {
+      "id": "DIST-5",
+      "start": 3.3,
+      "end": 3.3,
+      "maxAngle": 0
+    },
+    {
+      "id": "DIST-6",
+      "start": 3.3,
+      "end": 3.3,
+      "maxAngle": 0
+    },
+    {
+      "id": "DIST-7",
+      "start": 3.3,
+      "end": 3.3,
+      "maxAngle": 0
+    },
+    {
+      "id": "DIST-8",
+      "start": 3.3,
+      "end": 3.3,
+      "maxAngle": 0
+    },
+    {
+      "id": "DIST-9",
+      "start": 3.3,
+      "end": 3.3,
+      "maxAngle": 0
+    },
+    {
+      "id": "SPINE",
+      "start": 3.3,
+      "end": 3.3,
+      "maxAngle": 0
+    },
+    {
+      "id": "RECIRC",
+      "start": 3.3,
+      "end": 3.3,
+      "maxAngle": 0
+    },
+    {
+      "id": "AUX",
+      "start": 3.3,
+      "end": 0.8999999999999999,
+      "maxAngle": 28.8865817669107
+    },
+    {
+      "id": "ALIM-A",
+      "start": 4.6,
+      "end": 3.3,
+      "maxAngle": 19.855214369321097
+    },
+    {
+      "id": "ALIM-B",
+      "start": 4.6,
+      "end": 3.3,
+      "maxAngle": 19.855214369321097
+    },
+    {
+      "id": "M2-PASS",
+      "start": 0.9,
+      "end": 0.9,
+      "maxAngle": 0
+    },
+    {
+      "id": "M3-PASS",
+      "start": 0.9,
+      "end": 0.9,
+      "maxAngle": 0
+    },
+    {
+      "id": "C01-FEED",
+      "start": 3.3,
+      "end": 3.3,
+      "maxAngle": 0
+    },
+    {
+      "id": "C02-FEED",
+      "start": 3.3,
+      "end": 3.3,
+      "maxAngle": 0
+    },
+    {
+      "id": "GF-PASS",
+      "start": 3.3,
+      "end": 3.3,
+      "maxAngle": 0
+    },
+    {
+      "id": "GF-M2",
+      "start": 3.3,
+      "end": 3.3,
+      "maxAngle": 0
+    },
+    {
+      "id": "GF-M3",
+      "start": 3.3,
+      "end": 3.3,
+      "maxAngle": 0
+    },
+    {
+      "id": "GF-RETURN",
+      "start": 3.3,
+      "end": 3.3,
+      "maxAngle": 0
+    },
+    {
+      "id": "GF-DISPATCH",
+      "start": 3.3,
+      "end": 1.2,
+      "maxAngle": 27.405017067150425
+    }
+  ],
+  "adjustments": [
+    "F3: ramal alongado a leste para permitir 2,40 m de descida em retas a no maximo 30 graus.",
+    "M2-OUT: sobe na reta oeste, depois de passar sob ALIM; os pontos originais exigiam mais de 30 graus.",
+    "M3-OUT: passa sob ALIM e sobe na reta oeste, paralela a M2-OUT.",
+    "AUX: descida termina no extremo sul; H:900 antecipado no JSON era geometricamente inviavel."
+  ],
+  "teleports": [
+    {
+      "id": "TP-ENTRADA",
+      "valid": true
+    },
+    {
+      "id": "TP-C01",
+      "valid": true
+    },
+    {
+      "id": "TP-C02",
+      "valid": true
+    },
+    {
+      "id": "TP-SALA",
+      "valid": true
+    },
+    {
+      "id": "TP-DIST",
+      "valid": true
+    },
+    {
+      "id": "TP-DOCA",
+      "valid": true
+    },
+    {
+      "id": "TP-MAQUINAS",
+      "valid": true
+    },
+    {
+      "id": "TP-FINAL",
+      "valid": true
+    },
+    {
+      "id": "TP-MESAS",
+      "valid": true
+    },
+    {
+      "id": "TP-MANUAL",
+      "valid": true
+    }
+  ]
+}

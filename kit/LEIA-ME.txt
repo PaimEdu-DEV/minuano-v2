@@ -1,0 +1,20 @@
+VIBRA VR — APRESENTAÇÃO OFFLINE (sem internet, sem Wi-Fi: só o cabo USB)
+
+1. NO NOTEBOOK: dois cliques em VibraVR.exe. Deixe a janela preta aberta (fechar encerra tudo).
+   - Abre a fábrica no navegador do notebook (http://localhost:5175).
+
+2. LIGUE O ÓCULOS NO USB do notebook (cabo USB-C de DADOS).
+   - Na 1ª vez, coloque o óculos e toque em "Permitir depuração USB" (marque "Sempre permitir").
+   - O programa redireciona a fábrica pelo cabo e abre o navegador do óculos já nela.
+
+3. NO ÓCULOS: toque em "Entrar" e no botão de VR.
+   - Assim que o óculos entra no VR, o ESPELHO dele abre sozinho no notebook: você vê exatamente o que
+     o cliente vê, sem atraso (tudo passa pelo cabo).
+
+REQUISITOS DO ÓCULOS (uma vez)
+   - Modo Desenvolvedor ativado (app Meta Horizon no celular > Dispositivos > Modo de desenvolvedor).
+
+PROBLEMAS
+   - Nada acontece ao ligar o cabo: troque por um cabo de DADOS e confira o "Permitir depuração USB".
+   - O espelho não abriu: no notebook, abra http://localhost:5175/?espelho=1
+   - Mantenha o cabo ligado durante a apresentação (é por ele que a fábrica chega ao óculos).

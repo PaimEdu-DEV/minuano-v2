@@ -1,0 +1,33 @@
+{
+  "name": "minuanov2",
+  "version": "0.1.0-beta",
+  "private": true,
+  "type": "module",
+  "description": "Minuano · Fábrica Virtual Teknike (casco VibraFoods3D + layout do TLM)",
+  "scripts": {
+    "dev": "node scripts/dev-cert.mjs && vite",
+    "build": "vite build",
+    "preview": "node scripts/dev-cert.mjs && vite preview",
+    "dev:rede": "npm run dev",
+    "preview:rede": "npm run build && npm run preview",
+    "vr:usb": "powershell -ExecutionPolicy Bypass -File scripts/vr-usb.ps1",
+    "dev:usb": "vite --config vite.config.usb.js",
+    "optimize:model": "node scripts/optimize-official-model.mjs",
+    "dev:http": "vite --mode http",
+    "dev:cert": "node scripts/dev-cert.mjs",
+    "kit": "node scripts/make-kit.mjs",
+    "apk": "node scripts/make-apk.mjs"
+  },
+  "dependencies": {
+    "three": "^0.186.1"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "@vitejs/plugin-basic-ssl": "^2.3.0",
+    "meshoptimizer": "^1.3.0",
+    "node-forge": "^1.4.0",
+    "vite": "^8.3.3"
+  }
+}

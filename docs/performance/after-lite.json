@@ -1,0 +1,173 @@
+{
+  "label": "after-lite",
+  "url": "http://localhost:5174/?quality=lite",
+  "logs": [
+    "[AQUECIMENTO] rede 220 s simulados em 421 ms",
+    "[OTIMIZAÇÃO] Object",
+    "[CARREGAMENTO] 5444 ms total · model (Modelo oficial da paleti) 22ms · env (Iluminação, planta no pi) 261ms · env (Carregando padrão de est) 151ms · line (Transportadores Vibra Fo) 367ms · cells (Células de paletização () 1852ms · opt (Otimizando para VR (lote) 662ms · fim 1755ms"
+  ],
+  "errors": [],
+  "seconds": 120.5416666666473,
+  "wallMs": 121974.59999990463,
+  "profile": "lite",
+  "viewport": [
+    1424,
+    905,
+    1
+  ],
+  "camera": {
+    "position": [
+      8.6,
+      1.65,
+      -7.8
+    ],
+    "quaternion": [
+      1.2078275720111555e-18,
+      0.9998054369248587,
+      0.019725321175902998,
+      -6.122042640500744e-17
+    ]
+  },
+  "gpuRenderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1650 (0x00001F99) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "frames": 9023,
+  "triangles": 331098.3832428239,
+  "calls": 146.20613986478998,
+  "stats": {
+    "simStep": {
+      "ms": 4861.499998092651,
+      "n": 8679,
+      "max": 5.800000190734863
+    },
+    "render": {
+      "ms": 19582.099990844727,
+      "n": 9023,
+      "max": 591.3999996185303
+    },
+    "network": {
+      "ms": 3467.1999835968018,
+      "n": 8679,
+      "max": 4.400000095367432
+    },
+    "machines": {
+      "ms": 467.9999990463257,
+      "n": 8679,
+      "max": 2.5
+    },
+    "appUpdate": {
+      "ms": 1109.499994277954,
+      "n": 9023,
+      "max": 2.0999999046325684
+    },
+    "matrices": {
+      "ms": 4244.900013923645,
+      "n": 9023,
+      "max": 1.5
+    },
+    "products": {
+      "ms": 615.89998960495,
+      "n": 9023,
+      "max": 0.6999998092651367
+    },
+    "bounds": {
+      "ms": 510.50000286102295,
+      "n": 9023,
+      "max": 0.6999998092651367
+    },
+    "controlRoom": {
+      "ms": 199.00000095367432,
+      "n": 9023,
+      "max": 2
+    },
+    "interaction": {
+      "ms": 662.6999959945679,
+      "n": 9023,
+      "max": 0.3000001907348633
+    },
+    "mirror": {
+      "ms": 10.499999046325684,
+      "n": 9023,
+      "max": 0.10000038146972656
+    }
+  },
+  "initial": {
+    "simTime": 0.041666666666666664,
+    "layers": [
+      0,
+      0
+    ],
+    "pallets": [
+      0,
+      0
+    ],
+    "wrapped": 0,
+    "manual": [
+      {
+        "closed": 0,
+        "boxes": 3
+      },
+      {
+        "closed": 0,
+        "boxes": 3
+      }
+    ],
+    "boxes": 36,
+    "gpu": {
+      "geometries": 416,
+      "textures": 25
+    },
+    "heap": {
+      "used": 656127271,
+      "total": 706715219,
+      "limit": 4395630592
+    }
+  },
+  "final": {
+    "simTime": 120.58333333331397,
+    "layers": [
+      3,
+      3
+    ],
+    "pallets": [
+      1,
+      1
+    ],
+    "wrapped": 3,
+    "manual": [
+      {
+        "closed": 0,
+        "boxes": 7
+      },
+      {
+        "closed": 0,
+        "boxes": 3
+      }
+    ],
+    "boxes": 35,
+    "gpu": {
+      "geometries": 425,
+      "textures": 27
+    },
+    "heap": {
+      "used": 187383897,
+      "total": 340374185,
+      "limit": 4395630592
+    }
+  },
+  "bake": {
+    "bakedMeshes": 129,
+    "sourceMeshes": 1085,
+    "bones": 127,
+    "ms": 1676,
+    "geometry": {
+      "sourcePieces": 4118,
+      "droppedPieces": 25,
+      "simplifierInputs": 116,
+      "simplifiedPieces": 81,
+      "maxError": 0.0029990782495588064,
+      "standardTriangles": 665258,
+      "liteTriangles": 438087,
+      "releasedBytes": 114174924
+    }
+  },
+  "complete": true
+}

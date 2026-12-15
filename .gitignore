@@ -1,0 +1,9 @@
+node_modules
+dist
+tools/
+assets-source/
+certs/
+.claude/
+videos/
+kit-offline/
+kit/apk/TeknikeVR.apk*

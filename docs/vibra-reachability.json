@@ -1,0 +1,271 @@
+{
+  "walk": {
+    "step": 0.25,
+    "radius": 0.28,
+    "visited": 16677,
+    "targets": [
+      {
+        "id": "TP-ENTRADA",
+        "x": 2.7,
+        "y": 0,
+        "z": 21.2,
+        "reachable": true
+      },
+      {
+        "id": "TP-C01",
+        "x": 2.1,
+        "y": 0,
+        "z": 4.9,
+        "reachable": true
+      },
+      {
+        "id": "TP-C02",
+        "x": 3.34,
+        "y": 0,
+        "z": 21,
+        "reachable": true
+      },
+      {
+        "id": "TP-SALA",
+        "x": 6,
+        "y": 0,
+        "z": 22.3,
+        "reachable": true
+      },
+      {
+        "id": "TP-DIST",
+        "x": 1.1,
+        "y": 2.7,
+        "z": -23,
+        "reachable": true
+      },
+      {
+        "id": "TP-DOCA",
+        "x": -2.2,
+        "y": 0,
+        "z": -22,
+        "reachable": true
+      },
+      {
+        "id": "TP-MAQUINAS",
+        "x": 9.5,
+        "y": 0,
+        "z": -3,
+        "reachable": true
+      },
+      {
+        "id": "TP-FINAL",
+        "x": 6.9,
+        "y": 0,
+        "z": 19.7,
+        "reachable": true
+      },
+      {
+        "id": "TP-MESAS",
+        "x": -3.65,
+        "y": 2.7,
+        "z": 20.8,
+        "reachable": true
+      },
+      {
+        "id": "TP-MANUAL",
+        "x": -4.8,
+        "y": 0,
+        "z": 19,
+        "reachable": true
+      },
+      {
+        "id": "ESC-01-PE",
+        "x": -4.1,
+        "z": 1.55,
+        "y": 0,
+        "reachable": true
+      },
+      {
+        "id": "ESC-01-PATAMAR",
+        "x": -4.1,
+        "z": 5.85,
+        "y": 2.7,
+        "reachable": true
+      },
+      {
+        "id": "ESC-02-PE",
+        "x": -1.4,
+        "z": -23.45,
+        "y": 0,
+        "reachable": true
+      },
+      {
+        "id": "ESC-02-PATAMAR",
+        "x": -1.4,
+        "z": -27.75,
+        "y": 2.7,
+        "reachable": true
+      },
+      {
+        "id": "ESC-03-PE",
+        "x": -3.75,
+        "z": -16,
+        "y": 0,
+        "reachable": true
+      },
+      {
+        "id": "ESC-03-PATAMAR",
+        "x": 0.55,
+        "z": -16,
+        "y": 2.7,
+        "reachable": true
+      },
+      {
+        "id": "PORTA-CELL01",
+        "x": 2,
+        "y": 0,
+        "z": 6.1,
+        "reachable": true
+      },
+      {
+        "id": "PORTA-CELL02",
+        "x": 2,
+        "y": 0,
+        "z": 19.16,
+        "reachable": true
+      },
+      {
+        "id": "MZ-ROBOS",
+        "rect": {
+          "id": "MZ-ROBOS",
+          "name": "Mezanino das mesas",
+          "minX": -4.8,
+          "maxX": -1.35,
+          "minZ": 5.6,
+          "maxZ": 22.9
+        },
+        "y": 2.7,
+        "reachable": true
+      },
+      {
+        "id": "MZ-DIST",
+        "rect": {
+          "id": "MZ-DIST",
+          "name": "Mezanino da distribuicao",
+          "minX": 0.3,
+          "maxX": 9.1,
+          "minZ": -28.5,
+          "maxZ": -12.7
+        },
+        "y": 2.7,
+        "reachable": true
+      },
+      {
+        "id": "MZ-LANDING",
+        "rect": {
+          "id": "MZ-LANDING",
+          "name": "Patamar norte",
+          "minX": -2,
+          "maxX": 0.8,
+          "minZ": -28.7,
+          "maxZ": -27.5
+        },
+        "y": 2.7,
+        "reachable": true
+      },
+      {
+        "id": "PM-01",
+        "x": -4.9,
+        "y": 0,
+        "z": 11.8,
+        "reachable": true
+      },
+      {
+        "id": "PM-02",
+        "x": -4.9,
+        "y": 0,
+        "z": 15.9,
+        "reachable": true
+      },
+      {
+        "id": "SALA-SOFTWARE",
+        "x": 6,
+        "y": 0,
+        "z": 22.5,
+        "reachable": true
+      }
+    ],
+    "inaccessible": []
+  },
+  "debugK": true,
+  "removed": true,
+  "mesaStraight": true,
+  "machineSources": [
+    {
+      "id": "M2-PASS",
+      "in": 7
+    },
+    {
+      "id": "M3-PASS",
+      "in": 7
+    }
+  ],
+  "geometryColliderCount": 95777,
+  "tools": [
+    "GC-01",
+    "GC-01"
+  ],
+  "lanes": [
+    {
+      "id": "DIST-1",
+      "in": 1,
+      "out": 1,
+      "n": 0
+    },
+    {
+      "id": "DIST-2",
+      "in": 1,
+      "out": 1,
+      "n": 0
+    },
+    {
+      "id": "DIST-3",
+      "in": 1,
+      "out": 1,
+      "n": 0
+    },
+    {
+      "id": "DIST-4",
+      "in": 1,
+      "out": 1,
+      "n": 0
+    },
+    {
+      "id": "DIST-5",
+      "in": 1,
+      "out": 1,
+      "n": 0
+    },
+    {
+      "id": "DIST-6",
+      "in": 1,
+      "out": 1,
+      "n": 0
+    },
+    {
+      "id": "DIST-7",
+      "in": 1,
+      "out": 1,
+      "n": 0
+    },
+    {
+      "id": "DIST-8",
+      "in": 1,
+      "out": 1,
+      "n": 0
+    },
+    {
+      "id": "DIST-9",
+      "in": 3,
+      "out": 3,
+      "n": 0
+    }
+  ],
+  "modules": 9
+}

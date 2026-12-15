@@ -1,0 +1,9 @@
+{
+  "name": "Minuano",
+  "short_name": "Minuano",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0e141a",
+  "theme_color": "#0e141a"
+}

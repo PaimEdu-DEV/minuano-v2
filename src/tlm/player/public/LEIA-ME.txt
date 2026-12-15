@@ -1,0 +1,18 @@
+Teknike — Fábrica Virtual
+
+Extraia o ZIP exportado pelo aplicativo e sirva a pasta em um servidor estático:
+  python -m http.server 8080
+e visite http://localhost:8080. Não abra index.html diretamente (file://).
+
+Desktop: clique Caminhar; WASD + mouse; Esc libera o mouse.
+Celular: joystick à esquerda; arraste a cena para olhar.
+Quest: abra a URL em HTTPS confiável, ou localhost encaminhado por USB.
+HTTP via IP da rede permite visitar a cena, mas não habilita WebXR/service worker.
+VR: segure o gatilho para mirar, solte para teleportar; analógico gira 45 graus.
+
+Offline: visite uma vez em HTTPS/localhost e espere o pacote instalar.
+Os controles e suas texturas são locais; não há dependências de CDN.
+Reabra pela mesma URL para acessar a cópia offline; não limpe os dados do site.
+72 fps é uma meta: depende do layout e precisa ser medido no headset.
+Colisão conservadora por caixas: curvas podem bloquear parte do espaço interno;
+trilhos aéreos não são obstáculos de caminhada. Sem escadas/física de colisão.

@@ -1,0 +1,50 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<title>InspeÃ§Ã£o PMI.glb</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#222}#info{position:fixed;left:8px;top:8px;color:#eee;font:12px monospace;white-space:pre;background:#0008;padding:6px}</style>
+</head>
+<body>
+<div id="info">carregandoâ€¦</div>
+<script type="module">
+// Ferramenta de inspeÃ§Ã£o (somente leitura) do modelo oficial â€” nÃ£o faz parte do app.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+const FILE = new URLSearchParams(location.search).get('file') ?? '/assets-source/official/PMI.glb';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x30343a);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 2.2));
+const d = new THREE.DirectionalLight(0xffffff, 2); d.position.set(5, 10, 7); scene.add(d);
+scene.add(new THREE.GridHelper(20, 20, 0x888888, 0x555555));
+const cam = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.05, 200);
+const ortho = new THREE.OrthographicCamera(-5, 5, 5, -5, 0.1, 100);
+
+const gltf = await new GLTFLoader().loadAsync(FILE.startsWith('/') ? FILE : '/assets/teknike/palletizer/' + FILE);
+const root = gltf.scene;
+scene.add(root);
+// remove do VISUAL os vÃ©rtices perdidos (nÃ£o altera o arquivo)
+window.root = root;
+window.view = (name, opts = {}) => {
+  let c = cam;
+  if (name === 'top') { c = ortho; const s = opts.size ?? 4.5; c.left = -s * innerWidth / innerHeight; c.right = -c.left; c.top = s; c.bottom = -s; c.updateProjectionMatrix(); c.position.set(0, 30, 0); c.up.set(0, 0, -1); c.lookAt(0, 0, 0); }
+  else { const p = opts.pos ?? [6, 4, 6]; cam.position.set(...p); cam.lookAt(...(opts.look ?? [0, 1, 0])); }
+  renderer.render(scene, c);
+  return 'ok';
+};
+window.only = (names) => root.traverse((o) => { if (o.isMesh) o.visible = !names || names.some((n) => o.name.startsWith(n) || o.parent?.name?.startsWith(n)); });
+const box = new THREE.Box3();
+const lines = [];
+let tris = 0; root.traverse((o) => { if (o.isMesh) { if (!o.geometry.attributes.normal) o.geometry = toCreasedNormals(o.geometry, Math.PI / 5); o.geometry.computeBoundingBox(); tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; } }); window.tris = tris;
+document.getElementById('info').textContent = 'ok';
+view('persp');
+</script>
+</body>
+</html>
+

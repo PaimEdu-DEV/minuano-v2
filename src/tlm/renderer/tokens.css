@@ -1,0 +1,33 @@
+/* Shared geometry/type tokens; colors are two deliberate palettes, not inversion. */
+:root {
+  --radius-s: 4px; --radius: 6px; --radius-l: 10px; --h-control: 28px;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px;
+  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --ease: cubic-bezier(.2,0,0,1); --dur: 140ms;
+  --panel: var(--surface); /* compatibility while Claude replaces legacy styles */
+  background: var(--bg); color: var(--fg);
+}
+:root, :root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F3F5F4; --surface: #FFFFFF; --surface-2: #E9EFEB; --surface-3: #DCE5DF;
+  --line: #CBD6CF; --line-strong: #6B8173;
+  --fg: #182B22; --fg-2: #344B3F; --mut: #52665A;
+  --acc: #03623E; --acc-hover: #024E31; --acc-fg: #FFFFFF; --acc-soft: #E3F1EA;
+  --select: #12B565; /* contorno de seleção no 3D e área do Shift+arrastar */
+  --focus: #03623E; --warn: #885200; --danger: #B42332; --ok: #03623E;
+  --shadow-1: 0 1px 3px #15281D14; --shadow-2: 0 10px 32px #15281D26; --scrim: #12241B66;
+  --viewport-bg: #E3EBE5; --grid-major: #7C9383; --grid-minor: #C3D0C6;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1E1F22; --surface: #26282B; --surface-2: #2F3135; --surface-3: #383A3F;
+  --line: #3A3D42; --line-strong: #62666E;
+  --fg: #E8E9EB; --fg-2: #C4C7CC; --mut: #A2A6AD;
+  --acc: #2FA36F; --acc-hover: #52BA88; --acc-fg: #07180F; --acc-soft: #2FA36F24;
+  --select: #3DDC84;
+  --focus: #83DCAE; --warn: #E8BE69; --danger: #FF9A9F; --ok: #80D5AA;
+  --shadow-1: 0 1px 4px #00000040; --shadow-2: 0 12px 36px #00000066; --scrim: #000000B3;
+  --viewport-bg: #1B1C1F; --grid-major: #5E626A; --grid-minor: #303237;
+}
+@media (prefers-reduced-motion: reduce) { :root { --dur: 0ms; } }

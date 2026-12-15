@@ -1,0 +1,11 @@
+{
+  "rules": {
+    "mirror": {
+      "$sala": {
+        ".read": true,
+        ".write": true,
+        "pose": { ".validate": "newData.hasChildren(['p', 'q'])" }
+      }
+    }
+  }
+}

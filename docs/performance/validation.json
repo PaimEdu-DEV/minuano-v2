@@ -1,0 +1,30 @@
+{
+  "exactFlowParity": {
+    "steps": 8654,
+    "simTime": 120.19444444442517,
+    "equal": true,
+    "beforeSHA256": "59b522c3e4a9f9ebba8bf3816cb747819a8791a439cb7f598f1e5f06884d686e",
+    "afterSHA256": "59b522c3e4a9f9ebba8bf3816cb747819a8791a439cb7f598f1e5f06884d686e",
+    "robotLayers": [
+      3,
+      3
+    ],
+    "pallets": [
+      1,
+      1
+    ],
+    "wrapped": 3,
+    "serial": 56,
+    "iqfSerial": 61
+  },
+  "tests": {
+    "geometryAndTransportInvariants": 10531,
+    "controlRoomAndLazyUI": 15,
+    "manualPickDropAndDoubleInput": 365,
+    "fullPalletReplacement": 11,
+    "movingManualPickup": 31
+  },
+  "build": "npx vite build passed",
+  "console": "No errors on localhost:5174 in both 120-second captures",
+  "hardware": "NVIDIA GTX 1650; lite tested in desktop Chrome; no physical Meta Quest measurement"
+}

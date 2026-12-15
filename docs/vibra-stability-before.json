@@ -1,0 +1,276 @@
+{
+  "seconds": 300.0000000000299,
+  "events": [
+    {
+      "time": 10.01,
+      "box": "BX-00012",
+      "line": "L1-N",
+      "seconds": 10,
+      "planned": false,
+      "reason": "reserva BX-00013,BX-00015",
+      "next": "DIST-8"
+    },
+    {
+      "time": 10.01,
+      "box": "BX-00009",
+      "line": "L1-N",
+      "seconds": 10,
+      "planned": false,
+      "reason": "reserva BX-00013",
+      "next": "DIST-9"
+    },
+    {
+      "time": 32.21,
+      "box": "BX-00026",
+      "line": "ALIM",
+      "seconds": 10,
+      "planned": false,
+      "reason": "BoxTraffic: BX-00012 / L1-N",
+      "next": "L1"
+    },
+    {
+      "time": 37.4,
+      "box": "BX-00027",
+      "line": "ALIM",
+      "seconds": 10,
+      "planned": false,
+      "reason": "reserva BX-00026",
+      "next": "L1"
+    },
+    {
+      "time": 39.12,
+      "box": "BX-00028",
+      "line": "ALIM",
+      "seconds": 10,
+      "planned": false,
+      "reason": "reserva BX-00026",
+      "next": "L1"
+    },
+    {
+      "time": 42.18,
+      "box": "BX-00029",
+      "line": "ALIM",
+      "seconds": 10,
+      "planned": false,
+      "reason": "fila atras de BX-00028",
+      "next": "L1"
+    },
+    {
+      "time": 43.93,
+      "box": "BX-00030",
+      "line": "ALIM",
+      "seconds": 10,
+      "planned": false,
+      "reason": "reserva BX-00029",
+      "next": "L1"
+    },
+    {
+      "time": 66.47,
+      "box": "BX-00031",
+      "line": "ALIM",
+      "seconds": 10,
+      "planned": false,
+      "reason": "fila atras de BX-00030",
+      "next": "L1"
+    },
+    {
+      "time": 68.19,
+      "box": "BX-00032",
+      "line": "ALIM",
+      "seconds": 10,
+      "planned": false,
+      "reason": "reserva BX-00031",
+      "next": "L1"
+    },
+    {
+      "time": 73.47,
+      "box": "BX-00033",
+      "line": "ALIM",
+      "seconds": 10,
+      "planned": false,
+      "reason": "fila atras de BX-00032",
+      "next": "L1"
+    },
+    {
+      "time": 75.19,
+      "box": "BX-00034",
+      "line": "ALIM",
+      "seconds": 10,
+      "planned": false,
+      "reason": "reserva BX-00033",
+      "next": "L1"
+    },
+    {
+      "time": 79.92,
+      "box": "BX-00035",
+      "line": "ALIM",
+      "seconds": 10,
+      "planned": false,
+      "reason": "fila atras de BX-00034",
+      "next": "L1"
+    },
+    {
+      "time": 81.67,
+      "box": "BX-00036",
+      "line": "ALIM",
+      "seconds": 10,
+      "planned": false,
+      "reason": "reserva BX-00035",
+      "next": "L1"
+    },
+    {
+      "time": 86.36,
+      "box": "BX-00037",
+      "line": "ALIM",
+      "seconds": 10,
+      "planned": false,
+      "reason": "fila atras de BX-00036",
+      "next": "L1"
+    },
+    {
+      "time": 88.08,
+      "box": "BX-00038",
+      "line": "ALIM",
+      "seconds": 10,
+      "planned": false,
+      "reason": "reserva BX-00037",
+      "next": "L1"
+    },
+    {
+      "time": 92.83,
+      "box": "BX-00039",
+      "line": "ALIM",
+      "seconds": 10,
+      "planned": false,
+      "reason": "fila atras de BX-00038",
+      "next": "L1"
+    }
+  ],
+  "maxStopped": 299.986111111141,
+  "maxTransitStopped": 299.986111111141,
+  "shipped": 9,
+  "diverted": {
+    "F2": 0,
+    "F3": 0,
+    "AUX": 0,
+    "sorter": 0
+  },
+  "lines": [
+    {
+      "id": "ALIM",
+      "boxes": [
+        {
+          "id": "BX-00026",
+          "s": 9.655555555555527,
+          "end": 30.728097245096173,
+          "next": "L1",
+          "blocked": "BX-00012"
+        },
+        {
+          "id": "BX-00027",
+          "s": 9.165555555555526,
+          "end": 30.728097245096173,
+          "next": "L1",
+          "reason": "reserva BX-00026"
+        },
+        {
+          "id": "BX-00028",
+          "s": 8.655555555555527,
+          "end": 30.728097245096173,
+          "next": "L1",
+          "reason": "reserva BX-00026"
+        },
+        {
+          "id": "BX-00029",
+          "s": 8.165555555555526,
+          "end": 30.728097245096173,
+          "next": "L1"
+        },
+        {
+          "id": "BX-00030",
+          "s": 7.675555555555526,
+          "end": 30.728097245096173,
+          "next": "L1",
+          "reason": "reserva BX-00029"
+        },
+        {
+          "id": "BX-00031",
+          "s": 7.165555555555526,
+          "end": 30.728097245096173,
+          "next": "L1"
+        },
+        {
+          "id": "BX-00032",
+          "s": 6.675555555555526,
+          "end": 30.728097245096173,
+          "next": "L1",
+          "reason": "reserva BX-00031"
+        },
+        {
+          "id": "BX-00033",
+          "s": 6.185555555555526,
+          "end": 30.728097245096173,
+          "next": "L1"
+        },
+        {
+          "id": "BX-00034",
+          "s": 5.675555555555526,
+          "end": 30.728097245096173,
+          "next": "L1",
+          "reason": "reserva BX-00033"
+        },
+        {
+          "id": "BX-00035",
+          "s": 5.185555555555526,
+          "end": 30.728097245096173,
+          "next": "L1"
+        },
+        {
+          "id": "BX-00036",
+          "s": 4.695555555555526,
+          "end": 30.728097245096173,
+          "next": "L1",
+          "reason": "reserva BX-00035"
+        },
+        {
+          "id": "BX-00037",
+          "s": 4.185555555555526,
+          "end": 30.728097245096173,
+          "next": "L1"
+        },
+        {
+          "id": "BX-00038",
+          "s": 3.695555555555526,
+          "end": 30.728097245096173,
+          "next": "L1",
+          "reason": "reserva BX-00037"
+        },
+        {
+          "id": "BX-00039",
+          "s": 3.205555555555526,
+          "end": 30.728097245096173,
+          "next": "L1"
+        }
+      ]
+    },
+    {
+      "id": "L1-N",
+      "boxes": [
+        {
+          "id": "BX-00012",
+          "s": 1,
+          "end": 2.849999999999994,
+          "next": "DIST-8",
+          "reason": "reserva BX-00026"
+        },
+        {
+          "id": "BX-00009",
+          "s": 0.2,
+          "end": 1.6499999999999981,
+          "next": "DIST-9",
+          "reason": "reserva BX-00026"
+        }
+      ]
+    }
+  ]
+}
