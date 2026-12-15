@@ -347,6 +347,7 @@ export class LayoutTransport {
     if (target.merge) return { canAccept: b => lock() && (!target.merge.queue.length || target.merge.queue[0] === b) && target.merge.canAccept(b), accept: b => { const from = b.mesh.position.clone(); target.merge.queue.shift(); b.ghostMerge = 0; target.merge.accept(b); if (target.merge._tick !== this.tick) { const it = target.merge.items.at(-1); if (it?.b === b) it.hold = true } this.easeFrom(b, from); this.turns.set(node.id, turn + 1) } }
     // Minuano lateral joins transfer at the real nearest trunk coordinate (acceptAt).
     const entryS = this.nearestS(this.graph.nodes.get(id)!, node.exit.position)
+    { const src = this.lines.get(node.id); if (src) src.feedsSide = entryS >= 0.05 ? target : null }   // entra de lado: dá a preferência à principal (BoxTraffic)
     return {
       canAccept: b => {
         if (!lock()) return false
@@ -559,10 +560,10 @@ export class LayoutTransport {
       if (m.d >= m.total - 1e-6) {
         const enter = popup ? 0 : Math.min(0.35, targetNode.length)
         if (enter < 0.05 ? target.canAccept(m.b) : target.boxes.every((q: any) => Math.abs(q.s - enter) >= (target.extent(q, q.s) + target.extent(m.b, enter)) / 2 + 0.1)) {
-          const from = m.b.mesh.position.clone()
+          const from = m.b.mesh.position.clone(), fromYaw = worldYaw(m.b.mesh)
           boxTraffic.remove(m.b); target.accept(m.b)
           if (enter >= 0.05) { m.b.s = enter; target.boxes.sort((a: any, q: any) => q.s - a.s); target.poseBox(m.b) }
-          this.easeFrom(m.b, from)
+          this.easeFrom(m.b, from, fromYaw)   // sai do sorter e se endireita no sentido da esteira de saída
           sorter.moving.splice(sorter.moving.indexOf(m), 1)
         }
       }

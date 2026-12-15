@@ -76,6 +76,9 @@ class BoxTrafficImpl {
           if (b.onConveyor && o.onConveyor === b.onConveyor && o.s < b.s) continue;
           // BoxPrint trains share one progress; their own members cannot block the train.
           if (b.layoutTrain && b.layoutTrain === o.layoutTrain) continue;
+          // entrada lateral (T): a caixa que espera na ponta da alimentadora não segura quem já está na principal
+          // (ela só entra quando a principal abre espaço; sem isto as duas esperavam uma pela outra para sempre)
+          if (b.onConveyor && o.onConveyor?.feedsSide === b.onConveyor && !o._slide) continue;
           // merge: caixas já ordenadas na fila de passagem, em pistas de entrada diferentes, não se travam
           if (b.ghostMerge && o.ghostMerge && b.onConveyor !== o.onConveyor) continue;
           // só trava quem está À FRENTE no sentido do movimento: caixa atrás (mesma esteira ou a que ficou na

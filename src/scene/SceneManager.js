@@ -61,7 +61,9 @@ const QUALITY = new URLSearchParams(location.search).get('quality');
 const HEADSET = /OculusBrowser|Quest|Pico|Wolvic/i.test(navigator.userAgent);
 /** Celular/tablet: toque como entrada principal → controles de toque + perfil leve (sem sombras). */
 const MOBILE = !HEADSET && matchMedia('(pointer: coarse)').matches;
-const FORCE_LITE = QUALITY === 'lite' || (QUALITY !== 'standard' && (HEADSET || MOBILE));
+/** Aparelho fraco (pouca memória ou poucos núcleos): já abre no perfil leve. */
+const WEAK = (navigator.deviceMemory ?? 8) <= 4 || (navigator.hardwareConcurrency ?? 8) <= 4;
+const FORCE_LITE = QUALITY === 'lite' || (QUALITY !== 'standard' && (HEADSET || MOBILE || WEAK));
 
 const _head = new THREE.Vector3();
 
@@ -790,6 +792,12 @@ export class SceneManager {
       const now = performance.now();
       this.adaptiveResolution?.update(now-this.lastT,this.inVR||this.profile!=='lite');
       const dt = Math.min((now - this.lastT) / 1000, 0.05);
+      // vigia de desempenho: no perfil completo, abaixo de ~35 qps por 4 s seguidos → perfil leve (uma vez só)
+      if (this.profile !== 'lite' && QUALITY !== 'standard' && !this.inVR && !document.hidden && this.time > 8) {
+        const w = this.fpsWatch ??= { t: 0, slow: 0 };
+        w.t += now - this.lastT; if (now - this.lastT > 28) w.slow += now - this.lastT;
+        if (w.t > 4000) { if (w.slow / w.t > 0.6) { this.setProfile('lite'); console.info('[desempenho] perfil leve ativado'); } w.t = 0; w.slow = 0; }
+      }
       this.lastT = now;
       this.time += dt;
       if (simSync.follow) {
