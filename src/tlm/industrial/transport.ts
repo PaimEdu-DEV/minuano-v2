@@ -238,6 +238,12 @@ export class LayoutTransport {
       bar.name = 'barra-empurradora'; L.boxGroup.add(bar)
       const ld: Loader = { id, L, feeders, active: null, phase: 'idle', row: [], count: 0, along: 0.4, pitch: 0.45, bar, barS: feeders[0].s - 0.3, rest: feeders[0].s - 0.3, wait: 0, pushed: 0 }
       L.loader = ld; L.loaderHold = true
+      // a caixa que espera na ponta da alimentadora para ANTES da borda da mesa (não invade as fileiras empurradas);
+      // só avança até a ponta quando é a vez da linha dela
+      for (const f of feeders) {
+        const FL = this.lines.get(f.id), prev = FL.def.limitAt
+        FL.def.limitAt = (b: any) => Math.min(prev?.(b) ?? Infinity, b !== FL.boxes[0] || this.loaderCanTake(ld, f.id) ? Infinity : FL.path.length - FL.extent(b, b.s) / 2 - 0.03)
+      }
       this.loaders.push(ld); this.poseBar(ld)
     }
   }
