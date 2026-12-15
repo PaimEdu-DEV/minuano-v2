@@ -236,8 +236,8 @@ export class LayoutTransport {
       const w = this.project.equipment[id].params.width
       // corrente de barras (taliscas): uma barra atrás de cada fileira; a corrente só anda para a frente e as barras
       // voltam por baixo da mesa. Passo = caixa (no sentido da esteira) + espessura da barra.
-      const along = 0.405, C = 2 * L.path.length, n = Math.max(2, Math.floor(C / (along + 0.05))), pitch = C / n
-      const bar = new THREE.InstancedMesh(new THREE.BoxGeometry(0.05, 0.1, w - 0.08).translate(0, 0.05, 0), new THREE.MeshStandardMaterial({ color: 0x9aa3a8, metalness: 0.85, roughness: 0.35 }), n)
+      const along = 0.405, C = 2 * L.path.length, n = Math.max(2, Math.floor(C / (along + 0.025))), pitch = C / n
+      const bar = new THREE.InstancedMesh(new THREE.BoxGeometry(0.02, 0.07, w - 0.08).translate(0, 0.035, 0), new THREE.MeshStandardMaterial({ color: 0x9aa3a8, metalness: 0.85, roughness: 0.35 }), n)
       bar.name = 'corrente-de-barras'; bar.frustumCulled = false; L.boxGroup.add(bar)
       const ld: Loader = { id, L, feeders, active: null, phase: 'idle', row: [], count: 0, along, pitch, bar, barS: 0, rest: 0, wait: 0, pushed: 0 }
       L.loader = ld; L.loaderHold = true   // a mesa só anda pela corrente (nunca pela lona)
