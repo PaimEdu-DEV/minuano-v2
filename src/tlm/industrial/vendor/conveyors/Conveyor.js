@@ -405,12 +405,16 @@ export class Conveyor {
         }
       }
       // movimento com acumulação; com `output` a caixa da frente avança até o fim e é transferida
+      // duas pistas (esteira larga): cada caixa só acumula atrás da caixa da mesma pista
+      if (this.lanes) this.boxes.sort((x, y) => y.s - x.s);
       for (let i = 0; i < this.boxes.length; i++) {
         const b = this.boxes[i];
         const e = this.extent(b, b.s);
         let limit;
-        if (i > 0) {
-          const q = this.boxes[i - 1];
+        let ahead = i > 0 ? this.boxes[i - 1] : null;
+        if (ahead && this.lanes) { ahead = null; for (let j = i - 1; j >= 0; j--) { const o = this.boxes[j]; if (Math.abs((o.lateral ?? 0) - (b.lateral ?? 0)) < 0.3) { ahead = o; break; } } }
+        if (ahead) {
+          const q = ahead;
           const gap = this.def.boxGapAt?.(b, q) ?? CC.boxGap;
           limit = q.s - this.extent(q, q.s) / 2 - gap - e / 2;
           // seguindo uma caixa liberada, a de trás (ainda não liberada) também para no ponto de espera:

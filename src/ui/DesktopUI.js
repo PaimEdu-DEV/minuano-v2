@@ -20,7 +20,7 @@ const sentence = (s) => {
  * Planta · Configurações · Ajuda, cada uma com "Voltar". No VR nada disto é exibido.
  */
 export class DesktopUI {
-  constructor({ onResume, onTeleport, onToggleDebug, onToggleShadows, onToggleScale, onTimeScale, onToggleTop, onTogglePlan, onToggleMarkers, onToggleBalloons, getEquipment, onOpenStudio }) {
+  constructor({ onResume, onTeleport, onToggleDebug, onToggleShadows, onToggleScale, onTimeScale, onToggleTop, onTogglePlan, onToggleMarkers, onToggleBalloons, getEquipment, onOpenStudio, onToggleFly }) {
     this.getEquipment = getEquipment;
     this.root = document.createElement('div');
     this.root.id = 'hud';
@@ -35,7 +35,7 @@ export class DesktopUI {
     const sw = (opt, title, checked = false) => `<label class="switch">${title}<input type="checkbox" data-opt="${opt}"${checked ? ' checked' : ''}></label>`;
     const help = TOUCH
       ? [['Analógico (esquerda)', 'Andar'], ['Arrastar a tela', 'Olhar'], ['Tocar / Interagir', 'Usar o que está na mira'], ['☰', 'Menu']]
-      : [['<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>', 'Andar'], ['<kbd>Shift</kbd>', 'Correr'], ['<kbd>E</kbd> ou clique', 'Interagir'], ['<kbd>1</kbd>–<kbd>9</kbd>', 'Ir para um ponto'], ['<kbd>Q</kbd>', 'Balões das células'], ['<kbd>Esc</kbd>', 'Menu']];
+      : [['<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>', 'Andar'], ['<kbd>Shift</kbd>', 'Correr'], ['<kbd>E</kbd> ou clique', 'Interagir'], ['<kbd>1</kbd>–<kbd>9</kbd>', 'Ir para um ponto'], ['<kbd>F</kbd>', 'Modo voar: <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> · <kbd>Espaço</kbd> sobe · <kbd>C</kbd> desce · <kbd>Shift</kbd> rápido'], ['<kbd>Esc</kbd>', 'Menu']];
 
     this.menu = document.createElement('div');
     this.menu.id = 'menu';
@@ -82,7 +82,7 @@ export class DesktopUI {
         <section class="screen" data-screen="settings">
           <button class="back" data-go="home">Voltar</button>
           <h2 class="title">Configurações</h2>
-          ${sw('balloons', 'Balões das células (tecla Q)')}
+          ${onToggleFly && !TOUCH ? sw('fly', 'Modo voar (tecla F)') : ''}
           ${sw('shadows', 'Sombras', true)}
           ${sw('scale', 'Pessoa de referência (1,72 m)')}
           ${sw('debug', 'Painel de desempenho')}
@@ -133,6 +133,7 @@ export class DesktopUI {
       if (o === 'plan') onTogglePlan?.();
       if (o === 'markers') onToggleMarkers?.();
       if (o === 'balloons') onToggleBalloons?.(e.target.checked);
+      if (o === 'fly') onToggleFly?.(e.target.checked);
     });
 
     this.statusEl = this.root.querySelector('#status');

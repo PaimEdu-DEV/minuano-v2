@@ -87,7 +87,9 @@ class BoxTrafficImpl {
           const p = o.tp;
           if (Math.abs(p.y - y) > (o.size[2] + b.size[2]) / 2) continue;
           const [gx, gz] = this.half(o, p.psi);
-          const gap = b.onConveyor && b.onConveyor === o.onConveyor ? b.onConveyor.def.boxGapAt?.(b, o) ?? GAP : GAP;
+          // folga de fila só vale para quem está na mesma pista (esteira de duas pistas: lado a lado basta GAP)
+          const sameLane = !b.onConveyor?.lanes || Math.abs((b.lateral ?? 0) - (o.lateral ?? 0)) < 0.3;
+          const gap = b.onConveyor && b.onConveyor === o.onConveyor && sameLane ? b.onConveyor.def.boxGapAt?.(b, o) ?? GAP : GAP;
           // Exact batch stop positions must remain reachable after world/yaw floating-point transforms.
           const clearance = gap - 1e-7;
           if (Math.abs(p.x - x) < hx + gx + clearance && Math.abs(p.z - z) < hz + gz + clearance) {

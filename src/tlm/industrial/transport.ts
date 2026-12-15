@@ -98,6 +98,8 @@ export class LayoutTransport {
       if(cfg===TRANSPORT_PROFILES.BOXPRINT)line.def.boxGapAt=(a:any,b:any)=>Math.max(.03,cfg.pitch-(line.extent(a,a.s)+line.extent(b,b.s))/2)
       if (cfg===TRANSPORT_PROFILES.MINUANO && e.params.accumulateSku !== 1) line.spawnClear = () => !line.boxes.length || line.boxes.at(-1).s > 1.15
       if (e.attributes?.JUNCAO) line.def.boxGapAt = (a: any, b: any) => Math.max(cfg.gap, 1 - (line.extent(a, a.s) + line.extent(b, b.s)) / 2)
+      // esteira larga (≥ 1,1 m): duas pistas, caixas lado a lado (ex.: a que recebe várias linhas e leva ao túnel)
+      if (e.type === 'conveyor' && !e.params.angle && (e.params.width ?? 0) >= 1.1) line.lanes = [-e.params.width / 4, e.params.width / 4]
       this.lines.set(node.id, line)
       if (e.params.accumulateSku === 1) {
         const count = e.params.accumulateCount ?? 5
@@ -237,17 +239,33 @@ export class LayoutTransport {
   /** Entrada pela lateral (T): a caixa entra na linha onde está (fora do eixo, sobre a borda) e escorrega de lado até
    * o meio enquanto a linha a leva, girando para a posição que cabe na largura da esteira — sem salto nem atravessar
    * a lateral. stepSlides termina o movimento. */
-  private slideIn(b: any, line: any, from: THREE.Vector3, speed: number) {
+  /** Entrada de lado: em que pista da esteira a caixa cabe agora (0 = esteira comum; null = nenhuma livre).
+   * Na esteira de duas pistas fica a que tem mais espaço livre em volta do ponto de entrada. */
+  private laneFor(target: any, b: any, entryS: number): number | null {
+    const lanes: number[] = target.lanes ?? [0], keep = b.lateral
+    let best: number | null = null, bestRoom = -Infinity
+    for (const lane of lanes) {
+      const near = target.boxes.filter((q: any) => q !== b && (!target.lanes || Math.abs((q._slide?.to ?? q.lateral ?? 0) - lane) < 0.3))
+      const room = Math.min(Infinity, ...near.map((q: any) => Math.abs(q.s - entryS) - (target.extent(q, q.s) + target.extent(b, entryS)) / 2))
+      if (room < 0.15) continue
+      b.lateral = lane; const at = { x: 0, y: 0, z: 0 }; target.poseAt(b, entryS, at); b.lateral = keep
+      if (boxTraffic.blocked(b, at.x, at.y, at.z, target.psi(b))) continue
+      if (room > bestRoom) { bestRoom = room; best = lane }
+    }
+    return best
+  }
+  private slideIn(b: any, line: any, from: THREE.Vector3, speed: number, to = 0) {
     const p = line.path.getPose(Math.max(0, b.s)), th = p.theta
     const lat = (from.x - p.x) * -Math.sin(th) + (from.z - p.z) * Math.cos(th)
-    if (Math.abs(lat) < 0.01) return
+    if (Math.abs(lat - to) < 0.01) { b.lateral = to; return }
     const across = (yaw: number) => Math.abs(Math.sin(th + yaw)) * b.size[0] + Math.abs(Math.cos(th + yaw)) * b.size[1]
     const yaw0 = b.yaw ?? -th
     const options = [0, Math.PI / 2, -Math.PI / 2].map(k => yaw0 + k)
-    const fits = options.filter(y => across(y) <= line.width - 0.02)
+    const room = line.lanes ? line.width / 2 : line.width   // esteira de duas pistas: a caixa cabe na pista dela
+    const fits = options.filter(y => across(y) <= room - 0.02)
     const yaw1 = (fits.length ? fits : [options.reduce((a, y) => across(y) < across(a) ? y : a)])[0]
     b.lateral = lat; b.yaw = yaw0
-    b._slide = { lat0: lat, yaw0, yaw1, speed: Math.max(0.1, speed), fresh: true }   // fresh: neste quadro a alimentadora já andou
+    b._slide = { lat0: lat, to, yaw0, yaw1, speed: Math.max(0.1, speed), fresh: true }   // fresh: neste quadro a alimentadora já andou
     this.sliding.add(b)
   }
   private stepSlides(dt: number) {
@@ -255,13 +273,14 @@ export class LayoutTransport {
       const m = b._slide, line = b.onConveyor
       if (!m || !line) { this.sliding.delete(b); continue }
       if (m.fresh) { m.fresh = false; continue }
-      const lat = Math.sign(b.lateral) * Math.max(0, Math.abs(b.lateral) - m.speed * dt)
+      const to = m.to ?? 0, rest = b.lateral - to
+      const lat = to + Math.sign(rest) * Math.max(0, Math.abs(rest) - m.speed * dt)
       // o giro tem ritmo próprio (até 120°/s, suave no começo e no fim): preso ao deslize curto, a caixa rodopiava
       const span = Math.abs(m.yaw1 - m.yaw0)
       m.t = Math.min(1, (m.t ?? 0) + (span > 1e-4 ? dt * THREE.MathUtils.degToRad(120) / (span * 1.5) : 1))
       const ease = m.t * m.t * (3 - 2 * m.t)
       b.lateral = lat; b.yaw = m.yaw0 + (m.yaw1 - m.yaw0) * ease
-      if (!lat && m.t >= 1) { b.lateral = 0; b.yaw = m.yaw1; delete b._slide; this.sliding.delete(b) }
+      if (lat === to && m.t >= 1) { b.lateral = to; b.yaw = m.yaw1; delete b._slide; this.sliding.delete(b) }
       b._layoutLine = null   // giro da transferência é o novo rumo da caixa nesta linha
       line.poseBox(b)
     }
@@ -352,13 +371,12 @@ export class LayoutTransport {
       canAccept: b => {
         if (!lock()) return false
         if (entryS < 0.05) return target.canAccept(b)
-        const at = { x: 0, y: 0, z: 0 }; target.poseAt(b, entryS, at)
-        return !boxTraffic.blocked(b, at.x, at.y, at.z, target.psi(b)) && target.boxes.every((q: any) => Math.abs(q.s - entryS) >= (target.extent(q, q.s) + target.extent(b, entryS)) / 2 + 0.15)
+        return this.laneFor(target, b, entryS) !== null
       },
       accept: b => {
         const from = b.mesh.position.clone(), fromYaw = worldYaw(b.mesh), source = this.lines.get(node.id)
         target.accept(b)
-        if (entryS >= 0.05) { b.s = entryS; target.boxes.sort((a: any, q: any) => q.s - a.s); this.slideIn(b, target, from, source?.speed ?? target.speed); target.poseBox(b) }
+        if (entryS >= 0.05) { const lane = this.laneFor(target, b, entryS) ?? 0; b.s = entryS; target.boxes.sort((a: any, q: any) => q.s - a.s); this.slideIn(b, target, from, source?.speed ?? target.speed, lane); target.poseBox(b) }
         else {
           // ponta com ponta sobrepostas (a de trás passa um pouco por cima do começo da seguinte): a caixa entra onde já
           // está, sem voltar para o começo da esteira

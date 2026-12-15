@@ -44,6 +44,7 @@ export class DesktopControls {
         return;
       }
       this.keys.add(e.code);
+      if (this.fly && (e.code === 'Space' || e.code.startsWith('Control'))) e.preventDefault();   // Ctrl+W/S/D não aciona atalhos do navegador
       if (e.code === 'KeyE' && !e.repeat && this.isLocked) this.interact();
       onKey?.(e);
     });
@@ -140,6 +141,7 @@ export class DesktopControls {
       return;
     }
     const k = this.keys;
+    if (this.fly) return this.updateFly(dt, k);
     const fwd = (k.has('KeyW') || k.has('ArrowUp') ? 1 : 0) - (k.has('KeyS') || k.has('ArrowDown') ? 1 : 0) + this.stick.y;
     const side = (k.has('KeyD') || k.has('ArrowRight') ? 1 : 0) - (k.has('KeyA') || k.has('ArrowLeft') ? 1 : 0) + this.stick.x;
     _f.y = 0;
@@ -163,5 +165,33 @@ export class DesktopControls {
     colliders.resolve(next, PC.radius);
     p.x = next.x;
     p.z = next.z;
+  }
+
+  /** Modo voar (igual ao Prima; só PC): WASD na direção do olhar, Espaço sobe, C ou Q desce, Shift acelera. Sem colisão. */
+  setFly(on) {
+    if (this.touchDevice) return false;
+    this.fly = !!on;
+    this.velocity.set(0, 0, 0);
+    if (!this.fly) this.rig.position.y = 0;   // volta ao piso (o terreno do layout acerta degrau/mezanino no próximo passo)
+    return this.fly;
+  }
+
+  updateFly(dt, k) {
+    const fwd = (k.has('KeyW') || k.has('ArrowUp') ? 1 : 0) - (k.has('KeyS') || k.has('ArrowDown') ? 1 : 0);
+    const side = (k.has('KeyD') || k.has('ArrowRight') ? 1 : 0) - (k.has('KeyA') || k.has('ArrowLeft') ? 1 : 0);
+    const up = (k.has('Space') ? 1 : 0) - (k.has('KeyC') || k.has('KeyQ') ? 1 : 0);   // C/Q desce (Ctrl+W fechava a aba)
+    _f.y = 0; _f.normalize();
+    _r.crossVectors(_f, this.camera.up).normalize();
+    const speed = (this.flySpeed ?? 6) * (k.has('ShiftLeft') || k.has('ShiftRight') ? 3 : 1);
+    const target = new THREE.Vector3().addScaledVector(_f, fwd).addScaledVector(_r, side);
+    if (target.lengthSq() > 1) target.normalize();
+    target.y = up;
+    target.multiplyScalar(speed);
+    this.velocity.lerp(target, Math.min(1, dt * 8));
+    const p = this.rig.position;
+    p.addScaledVector(this.velocity, dt);
+    p.y = THREE.MathUtils.clamp(p.y, 0, this.flyCeiling ?? 30);
+    const B = this.bounds;   // voando também não sai do galpão
+    if (B) { p.x = THREE.MathUtils.clamp(p.x, B.minX + 0.4, B.maxX - 0.4); p.z = THREE.MathUtils.clamp(p.z, B.minZ + 0.4, B.maxZ - 0.4); }
   }
 }

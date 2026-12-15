@@ -3,7 +3,7 @@
 Fábrica Virtual Teknike: o casco da VibraFoods3D (andar, VR, teleporte, menu, binóculo, perfis de qualidade)
 com o layout exportado do Teknike Layout Manager (esteiras, caixas, mezanino, túnel). Sem carrosséis.
 
-- Planta: `public/plant.json` (gerado de `minuano-tunel-mezanino.l3d`).
+- Planta: `public/plant.json` (gerado de `minuanov2.l3d`).
 - Motor do layout: `src/tlm` (cópia do `NovoLayout3D/src`). A planta original da Vibra abre com `?vibra=1`.
 - Para trocar o layout: no NovoLayout3D, `npm run export:vibra -- <arquivo.l3d> "minuanov2" --update`.
 

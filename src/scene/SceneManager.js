@@ -359,6 +359,7 @@ export class SceneManager {
       onToggleMarkers: () => this.debugViews.toggleMarkers(),
       onToggleBalloons: () => {},
       onOpenStudio: () => {},
+      onToggleFly: (v) => this.setFly(v),
     });
     this.ui.setOption('debug', this.debug.visible);
     this.desktop = new DesktopControls({
@@ -371,6 +372,7 @@ export class SceneManager {
       },
     });
     this.desktop.terrain = plant.terrain;
+    const pb = plant.bounds; this.desktop.bounds = { minX: pb.min.x - 15, maxX: pb.max.x + 15, minZ: pb.min.z - 15, maxZ: pb.max.z + 15 };
     if (MOBILE) this.mobile = new MobileControls(this.desktop);
     this.controlRoom = { root: null, data: { update() {} }, drawLabels() {}, renderCameras() {}, track() {}, update() {}, lite: false };
     this.studio = null;
@@ -514,7 +516,16 @@ export class SceneManager {
     this.scene.traverse((o) => { if (o.material) o.material.needsUpdate = true; });
   }
 
+  /** Modo voar do Prima (tecla F ou chave no menu). */
+  setFly(on) {
+    const v = this.desktop.setFly(on);
+    this.ui.setOption('fly', v);
+    this.ui.toast?.(v ? 'Modo voar: WASD · Espaço sobe · C desce · Shift rápido · F sai' : 'Modo caminhar');
+  }
+
   onKey(e) {
+    if (this.tlm && e.code === 'KeyF' && !e.repeat && !MOBILE && !HEADSET) this.setFly(!this.desktop.fly);
+    if (this.tlm && this.desktop?.fly && (e.code === 'KeyC' || e.code === 'KeyQ')) return;   // voando, C/Q descem
     if (e.code === 'F3') {
       e.preventDefault();
       this.debug.toggle();
@@ -570,6 +581,7 @@ export class SceneManager {
   goTo(id) {
     const t = (this.tlm?.teleportPoints ?? layout.teleportPoints).find((p) => p.id === id);
     if (!t) return;
+    if (this.desktop?.fly) this.setFly(false);   // ir para um ponto volta a caminhar
     this.teleport.teleportTo(t.x, t.z, t.lookAt, t.y ?? 0);
   }
 
