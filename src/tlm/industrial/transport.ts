@@ -17,7 +17,7 @@ export const TRANSPORT_PROFILES = {
   BOXPRINT: { speed: 1.5, spawn: 1.6, pitch: 0.84, gap: 0.15 }
 } as const
 type Target = { canAccept(b: any): boolean; accept(b: any): void }
-type Loader = { id: string; L: any; feeders: { id: string; s: number; side: number }[]; active: string | null; phase: 'idle' | 'move' | 'fill' | 'push' | 'retract' | 'discharge'; row: any[]; count: number; along: number; pitch: number; bar: THREE.Mesh; barS: number; rest: number; wait: number; pushed: number }
+type Loader = { id: string; L: any; feeders: { id: string; s: number; side: number }[]; active: string | null; phase: 'idle' | 'move' | 'fill' | 'push' | 'discharge'; row: any[]; count: number; along: number; pitch: number; bar: THREE.InstancedMesh; barS: number; rest: number; wait: number; pushed: number }
 const _q = new THREE.Quaternion(), _e = new THREE.Euler()
 /** Rumo da caixa no mundo (giro em torno de Y), qualquer que seja a esteira-mãe. */
 const worldYaw = (o: THREE.Object3D) => { o.updateWorldMatrix(true, false); o.getWorldQuaternion(_q); return _e.setFromQuaternion(_q, 'YXZ').y }
@@ -234,10 +234,13 @@ export class LayoutTransport {
       }).filter(f => f.s >= 0.05 && this.lines.get(f.id) && !this.lines.get(f.id).merge)
       if (feeders.length < 2) continue
       const w = this.project.equipment[id].params.width
-      const bar = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.1, w - 0.08).translate(0, 0.07, 0), new THREE.MeshStandardMaterial({ color: 0x9aa3a8, metalness: 0.85, roughness: 0.35 }))
-      bar.name = 'barra-empurradora'; L.boxGroup.add(bar)
-      const ld: Loader = { id, L, feeders, active: null, phase: 'idle', row: [], count: 0, along: 0.4, pitch: 0.45, bar, barS: feeders[0].s - 0.3, rest: feeders[0].s - 0.3, wait: 0, pushed: 0 }
-      L.loader = ld; L.loaderHold = true
+      // corrente de barras (taliscas): uma barra atrás de cada fileira; a corrente só anda para a frente e as barras
+      // voltam por baixo da mesa. Passo = caixa (no sentido da esteira) + espessura da barra.
+      const along = 0.405, C = 2 * L.path.length, n = Math.max(2, Math.floor(C / (along + 0.05))), pitch = C / n
+      const bar = new THREE.InstancedMesh(new THREE.BoxGeometry(0.05, 0.1, w - 0.08).translate(0, 0.05, 0), new THREE.MeshStandardMaterial({ color: 0x9aa3a8, metalness: 0.85, roughness: 0.35 }), n)
+      bar.name = 'corrente-de-barras'; bar.frustumCulled = false; L.boxGroup.add(bar)
+      const ld: Loader = { id, L, feeders, active: null, phase: 'idle', row: [], count: 0, along, pitch, bar, barS: 0, rest: 0, wait: 0, pushed: 0 }
+      L.loader = ld; L.loaderHold = true   // a mesa só anda pela corrente (nunca pela lona)
       // a caixa que espera na ponta da alimentadora para ANTES da borda da mesa (não invade as fileiras empurradas);
       // só avança até a ponta quando é a vez da linha dela
       for (const f of feeders) {
@@ -254,9 +257,20 @@ export class LayoutTransport {
     return n
   }
   private poseBar(ld: Loader) {
-    const at = { x: 0, y: 0, z: 0, theta: 0 } as any
-    ld.L.poseAt({ lateral: 0, size: [0.4, 0.6, 0.15], yaw: 0 }, Math.max(0, ld.barS), at)
-    ld.bar.position.set(at.x, at.y, at.z); ld.bar.rotation.set(0, -ld.L.path.getPose(Math.max(0, ld.barS)).theta, 0)
+    const L = ld.L, len = L.path.length, C = 2 * len, n = ld.bar.count, at = { x: 0, y: 0, z: 0, theta: 0 } as any
+    const fake = { lateral: 0, size: [0.4, 0.6, 0.15], yaw: 0 }, o = new THREE.Object3D()
+    for (let i = 0; i < n; i++) {
+      const u = (((ld.barS + i * ld.pitch) % C) + C) % C, top = u < len, s = top ? u : C - u
+      L.poseAt(fake, Math.min(len, Math.max(0, s)), at)
+      o.position.set(at.x, at.y - (top ? 0 : 0.16), at.z); o.rotation.set(top ? 0 : Math.PI, -L.path.getPose(Math.min(len, Math.max(0, s))).theta, 0)
+      o.updateMatrix(); ld.bar.setMatrixAt(i, o.matrix)
+    }
+    ld.bar.instanceMatrix.needsUpdate = true
+  }
+  /** Quanto a corrente ainda anda (só para a frente) até ter uma barra logo atrás do ponto de entrada da linha. */
+  private chainTo(ld: Loader, s: number) {
+    const target = s - ld.pitch / 2, d = (((target - ld.barS) % ld.pitch) + ld.pitch) % ld.pitch
+    return d < 1e-4 ? 0 : d
   }
   private loaderCanTake(ld: Loader, feeder: string) {
     if (ld.phase !== 'fill' || ld.active !== feeder || ld.row.length >= 2) return false
@@ -271,28 +285,24 @@ export class LayoutTransport {
     for (const ld of this.loaders) {
       const L = ld.L
       if (ld.phase === 'idle') {
-        // escolhe a linha mais cheia e leva a barra para trás do ponto onde ela entra
+        // escolhe a linha mais cheia; a corrente anda (para a frente) até uma barra ficar atrás da entrada dela
         const best = ld.feeders.map(f => ({ f, n: this.queued(f.id) })).sort((a, b) => b.n - a.n)[0]
         if (!best || best.n === 0) continue
-        ld.active = best.f.id; ld.rest = best.f.s - ld.along / 2 - 0.06; ld.phase = 'move'
+        ld.active = best.f.id; ld.rest = ld.barS + this.chainTo(ld, best.f.s); ld.phase = 'move'
       }
-      if (ld.phase === 'move' || ld.phase === 'retract') {
-        const d = ld.rest - ld.barS, step = (ld.phase === 'move' ? 2 : 1.6) * dt
-        ld.barS += Math.sign(d) * Math.min(Math.abs(d), step); this.poseBar(ld)
-        if (Math.abs(ld.rest - ld.barS) < 1e-4) { ld.phase = 'fill'; ld.wait = 0 }
+      if (ld.phase === 'move') {
+        const d = Math.min(ld.rest - ld.barS, 1.5 * dt)
+        ld.barS += d; this.poseBar(ld)
+        if (ld.rest - ld.barS < 1e-4) { ld.barS = ld.rest; ld.phase = 'fill'; ld.wait = 0 }
         continue
       }
       if (ld.phase === 'fill') {
-        if (ld.row.length) ld.along = L.extent(ld.row[0], ld.row[0].s), ld.pitch = ld.along + 0.05
         const ready = ld.row.length === 2 && ld.row.every(b => !b._slide)
-        // espera: com a dupla incompleta conta o tempo sem a segunda; com a mesa parada sem caixa, o tempo sem linha
         ld.wait = ready ? 0 : ld.wait + dt
         if (!ld.row.length && this.queued(ld.active!)) ld.wait = 0
-        // dupla pronta (ou uma sozinha que espera demais): empurra um passo
+        // dupla pronta (ou uma sozinha quando a linha acabou): a corrente anda um passo
         if (ready || (ld.row.length === 1 && !ld.row[0]._slide && ld.wait > 4 && !this.queued(ld.active!))) { ld.phase = 'push'; ld.pushed = 0; continue }
-        // a linha acabou e já há lote na mesa: manda o que tem
-        if (!ld.row.length && ld.count && ld.wait > 5) { ld.phase = 'discharge'; L.loaderHold = false }
-        // linha da vez vazia e mesa vazia: escolhe outra
+        if (!ld.row.length && ld.count && ld.wait > 5) { ld.phase = 'discharge'; continue }
         else if (!ld.row.length && !ld.count && ld.wait > 3) { ld.phase = 'idle'; ld.active = null; ld.wait = 0 }
         continue
       }
@@ -303,19 +313,23 @@ export class LayoutTransport {
         if (ld.pushed >= ld.pitch - 1e-6) {
           ld.count += ld.row.length; ld.row = []
           const front = Math.max(...L.boxes.map((b: any) => b.s))
-          const room = front + ld.pitch + ld.along / 2 <= L.path.length - 0.02
-          if (!room || ld.count >= 24) { ld.phase = 'discharge'; L.loaderHold = false }
-          else ld.phase = 'retract'
+          if (front + ld.pitch + ld.along / 2 > L.path.length - 0.02 || ld.count >= 24) ld.phase = 'discharge'
+          else { ld.phase = 'fill'; ld.wait = 0 }
         }
         continue
       }
       if (ld.phase === 'discharge') {
-        // a barra volta para trás e a esteira leva o lote inteiro para dentro do túnel
-        const d = ld.rest - ld.barS; ld.barS += Math.sign(d) * Math.min(Math.abs(d), 0.9 * dt); this.poseBar(ld)
-        if (!L.boxes.length) { L.loaderHold = true; ld.count = 0; ld.phase = 'idle'; ld.active = null }
+        // o lote vai inteiro, do jeito que está (grudado, sem abrir espaço), levado pela corrente para dentro do túnel
+        const d = L.speed * dt
+        ld.barS += d; this.poseBar(ld)
+        for (const b of L.boxes) { b.s += d; L.poseBox(b) }
+        L.boxes.sort((x: any, y: any) => y.s - x.s)
+        while (L.boxes.length && L.boxes[0].s >= L.path.length) { const b = L.boxes[0], t = L.output?.(b); L.takeFront(); b.s = L.path.length; t?.accept(b) }
+        if (!L.boxes.length) { ld.count = 0; ld.phase = 'idle'; ld.active = null }
       }
     }
   }
+
 
   /** Solta as caixas que já congelaram, em rodízio pelas saídas (se a saída da vez está cheia, tenta a próxima). */
   private stepTunnels() {
