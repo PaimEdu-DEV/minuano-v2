@@ -104,7 +104,9 @@ export async function buildTlmPlant(scene: THREE.Scene, url: string): Promise<Tl
   const origins = sim.graph.sources.map(id => project.equipment[id]).filter(Boolean)
   origins.slice(0, 6).forEach((e, i) => teleportPoints.push({ id: `origem-${i + 1}`, name: `Origem ${i + 1}`, x: e.position[0] + 2, z: e.position[2] + 2, lookAt: { x: e.position[0], y: 1, z: e.position[2] } }))
   for (const p of plans) for (const s of (p.ostairs ?? []).slice(0, 1)) teleportPoints.push({ id: 'mezanino', name: 'Escada do mezanino', x: s.cx - s.ux * (s.hl + 1.2), z: s.cz - s.uz * (s.hl + 1.2), lookAt: { x: s.cx, y: 1.5, z: s.cz } })
-  const spawn = { x: bounds.min.x - 2, z: bounds.max.z + 2, lookAt: { x: center.x, y: 1.5, z: center.z } }
+  // começa ao pé da escada do mezanino (se houver): não precisa atravessar o galpão a pé
+  const stair = teleportPoints.find(t => t.id === 'mezanino')
+  const spawn = stair ? { x: stair.x, z: stair.z, lookAt: stair.lookAt } : { x: bounds.min.x - 2, z: bounds.max.z + 2, lookAt: { x: center.x, y: 1.5, z: center.z } }
   teleportPoints.unshift({ id: 'entrada', name: 'Entrada', ...spawn })
 
   return {
